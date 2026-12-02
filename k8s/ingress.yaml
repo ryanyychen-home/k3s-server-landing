@@ -5,7 +5,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: landing.home.arpa
+    - host: landing.uuchen.dev
       http:
         paths:
           - path: /
