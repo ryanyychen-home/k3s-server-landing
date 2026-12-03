@@ -1,50 +1,125 @@
-# k3s-server-landing
+# K3s Homelab
 
-Internal landing page for the personal K3s homelab. The site documents the
-architecture and GitOps delivery workflow without exposing cluster credentials,
-addresses, or administrative endpoints.
+**k3s-server** · [Sites](#sites) · [The server](#architecture) · [Repositories ↗](https://github.com/ryanyychen-home) · [Personal website ↗](https://uuchen.dev)
 
-## Local preview
+Ryan Chen’s home server
 
-Serve `site/` as the document root:
+# A home for things I build.
 
-```sh
-python3 -m http.server 8080 --directory site
-```
+Personal projects, running on my own hardware. This is the hub for apps I host on a small K3s cluster at home, and a look at the infrastructure that keeps them running.
 
-Then visit <http://localhost:8080/>.
+**[Browse all homelab repos ↗](https://github.com/ryanyychen-home)** · [Explore the sites ↓](#sites)
 
-## Kubernetes deployment
+Curious how it’s built? Explore the apps, infrastructure, and deployment configuration in [ryanyychen-home ↗](https://github.com/ryanyychen-home).
 
-GitHub Actions builds `site/` into an unprivileged nginx image and publishes it
-to GitHub Container Registry. The workflow tags the image with the Git commit,
-updates `k8s/deployment.yaml`, and commits that immutable version back to `main`.
-Argo CD then reconciles the new Deployment image.
+> built at home / shared on the web
+>
+> Small footprint. Room to experiment.
+>
+> **k3s-server**<br />
+> Personal apps · hands-on learning<br />
+> Homelab
 
-The package is published at:
+| Topology | Ingress | Delivery |
+| --- | --- | --- |
+| Single node | Traefik | Argo CD |
 
-```text
-ghcr.io/ryanyychen-home/k3s-server-landing
-```
+---
 
-The package must be public for anonymous image pulls. If it remains private,
-configure an `imagePullSecret` in the `k3s-server-landing` namespace instead.
+<a id="sites"></a>
 
-Render the manifests locally:
+Hosted here
 
-```sh
-kubectl kustomize k8s
-```
+## Small projects. Real uses.
 
-Argo CD deploys the repository into the `k3s-server-landing` namespace. The
-internal Traefik hostname is `landing.home.arpa`.
+The apps this server was built for. Start with Mahjong, and check back as the collection grows.
 
-Add an internal DNS or hosts-file entry pointing the hostname to the K3s node's
-reachable LAN or Tailscale address. Do not commit machine-specific addresses to
-this repository.
+### [Mahjong Tracker](https://mahjong.uuchen.dev)
 
-## Future public hostname
+**Game night companion**<br />
+Pei了U來 麻將館
 
-When a public domain and secure ingress path are available, replace the hostname
-in `k8s/ingress.yaml` and add TLS configuration. Keep Kubernetes, SSH, Argo CD,
-and other administrative endpoints private.
+Keep game night in order. Record results, compare rankings and trends, and work out who owes whom after a session with friends.
+
+- Session history
+- Player rankings
+- Settlements
+
+[mahjong.uuchen.dev](https://mahjong.uuchen.dev)
+
+**[Open app ↗](https://mahjong.uuchen.dev)** · [Repository ↗](https://github.com/ryanyychen-home/mahjong-tracker)
+
+Always a work in progress
+
+### One server.<br />More ideas to come.
+
+This is where new apps land as I build and deploy them. Each project is another chance to make something useful and learn along the way.
+
+[Meet the person behind it ↗](https://uuchen.dev)
+
+---
+
+<a id="architecture"></a>
+
+Behind the sites
+
+## A small server.<br />A hands-on playground.
+
+K3s is a lightweight version of Kubernetes, the platform that runs these apps. Mine lives in an Ubuntu virtual machine on a Windows PC. It’s a place to build useful tools and learn how to run them, from the first deployment to everyday updates.
+
+| | Layer | | |
+| --- | --- | --- | --- |
+| 05 | **Applications** | Frontend and backend workloads | Workloads |
+| 04 | **Platform** | Argo CD · Traefik · Kubernetes Services | GitOps |
+| 03 | **K3s** | Single control-plane and worker node | Cluster |
+| 02 | **Ubuntu Server** | Lean virtual-machine operating system | Guest |
+| 01 | **Windows + Hyper-V** | Physical host and virtualization | Host |
+
+### Design principles
+
+1. **Declarative by default**<br />
+   Desired state lives in version-controlled configuration.
+2. **Small and understandable**<br />
+   Every component earns its place in the stack.
+3. **Made to be used**<br />
+   Personal projects get a home on the public web.
+4. **Built to evolve**<br />
+   The same workflow can grow with new applications and nodes.
+
+---
+
+<a id="delivery"></a>
+
+Delivery pipeline
+
+## Git is the control surface.
+
+Terraform bootstraps the platform. Argo CD keeps the apps in sync with their configuration in Git, so updates follow a repeatable path.
+
+| 1 · Change | 2 · Reconcile | 3 · Serve |
+| --- | --- | --- |
+| Application or infrastructure configuration is updated in Git. | Argo CD detects drift and applies the declared manifests. | K3s schedules the workload and Traefik routes the request. |
+
+[Explore the server configuration on GitHub ↗](https://github.com/ryanyychen-home/k3s-server)
+
+---
+
+Toolkit
+
+## The pieces of the platform.
+
+`Windows` · `Hyper-V` · `Ubuntu Server` · `K3s` · `Kubernetes` · `Traefik` · `Terraform` · `Argo CD` · `Cloudflare Tunnel`
+
+All the repositories behind this homelab, from infrastructure to apps, live in the **ryanyychen-home** GitHub organization.
+
+[Browse all homelab repositories ↗](https://github.com/ryanyychen-home)
+
+---
+
+Built and hosted by Ryan Chen. A little lab, open to the web.
+
+[uuchen.dev ↗](https://uuchen.dev) · [ryanyychen-home ↗](https://github.com/ryanyychen-home)
+
+---
+
+[Live landing page ↗](https://landing.uuchen.dev) · [Local preview and deployment documentation](docs/maintaining.md)
