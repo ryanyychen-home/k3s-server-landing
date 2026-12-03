@@ -65,7 +65,7 @@ Behind the sites
 
 ## A small server.<br />A hands-on playground.
 
-K3s is a lightweight version of Kubernetes, the platform that runs these apps. Mine lives in an Ubuntu virtual machine on a Windows PC. It’s a place to build useful tools and learn how to run them, from the first deployment to everyday updates.
+K3s is a lightweight version of Kubernetes (k8s), the platform that runs these apps. Mine lives in an Ubuntu virtual machine on a Windows PC. It’s a place to build useful tools and learn how to run them, from the first deployment to everyday updates.
 
 | | Layer | | |
 | --- | --- | --- | --- |
@@ -109,6 +109,8 @@ Toolkit
 ## The pieces of the platform.
 
 `Windows` · `Hyper-V` · `Ubuntu Server` · `K3s` · `Kubernetes` · `Traefik` · `Terraform` · `Argo CD` · `Cloudflare Tunnel`
+
+I’m Ryan Chen (Yu You Chen), also known as Ryan, Yu You, UU, UU Chen, and uuchen. This homelab lives at landing.uuchen.dev; my personal website is [uuchen.dev ↗](https://uuchen.dev).
 
 All the repositories behind this homelab, from infrastructure to apps, live in the **ryanyychen-home** GitHub organization.
 

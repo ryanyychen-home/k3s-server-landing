@@ -5,12 +5,81 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Ryan Chen's home server and project hub. Explore apps hosted on a personal K3s cluster, starting with Mahjong Tracker, and see how the platform works."
+      content="Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, infrastructure, and GitOps at landing.uuchen.dev."
     />
+    <meta name="author" content="Ryan Chen (Yu You Chen / UU Chen)" />
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="keywords"
+      content="k8s, k3s, Kubernetes, kubernetes, Ryan, ryan, Ryan Chen, ryan chen, Yu You, yu you, Yu You Chen, yu you chen, UU, uu, UU Chen, uu chen, uuchen, uuchen.dev, landing.uuchen.dev, homelab, self-hosted apps, GitOps, Argo CD, Terraform, Mahjong Tracker"
+    />
+    <link rel="canonical" href="https://landing.uuchen.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="K3s Homelab" />
+    <meta property="og:title" content="K3s Homelab | Ryan Chen (Yu You Chen)" />
+    <meta property="og:description" content="Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, infrastructure, and GitOps at landing.uuchen.dev." />
+    <meta property="og:url" content="https://landing.uuchen.dev/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="K3s Homelab | Ryan Chen (Yu You Chen)" />
+    <meta name="twitter:description" content="Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, infrastructure, and GitOps at landing.uuchen.dev." />
     <meta name="theme-color" content="#08111f" />
-    <title>K3s Homelab</title>
+    <title>K3s Homelab | Ryan Chen (Yu You Chen)</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://landing.uuchen.dev/#ryan-chen",
+            "name": "Ryan Chen",
+            "alternateName": ["Ryan", "ryan", "ryan chen", "Yu You", "yu you", "Yu You Chen", "yu you chen", "UU", "uu", "UU Chen", "uu chen", "uuchen"],
+            "url": "https://uuchen.dev/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://landing.uuchen.dev/#website",
+            "url": "https://landing.uuchen.dev/",
+            "name": "K3s Homelab",
+            "description": "Ryan Chen's personal K3s and Kubernetes (k8s) homelab and self-hosted project hub.",
+            "inLanguage": "en",
+            "creator": { "@id": "https://landing.uuchen.dev/#ryan-chen" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://landing.uuchen.dev/#webpage",
+            "url": "https://landing.uuchen.dev/",
+            "name": "K3s Homelab | Ryan Chen (Yu You Chen)",
+            "description": "Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, infrastructure, and GitOps at landing.uuchen.dev.",
+            "inLanguage": "en",
+            "isPartOf": { "@id": "https://landing.uuchen.dev/#website" },
+            "author": { "@id": "https://landing.uuchen.dev/#ryan-chen" },
+            "about": [
+              { "@type": "Thing", "name": "K3s", "alternateName": "k3s" },
+              { "@type": "Thing", "name": "Kubernetes", "alternateName": "k8s" }
+            ],
+            "keywords": ["k8s", "k3s", "Ryan", "ryan", "Ryan Chen", "ryan chen", "Yu You", "yu you", "Yu You Chen", "yu you chen", "UU", "uu", "UU Chen", "uu chen", "uuchen", "uuchen.dev", "landing.uuchen.dev"],
+            "mainEntity": { "@id": "https://landing.uuchen.dev/#sites" }
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://landing.uuchen.dev/#sites",
+            "name": "Apps hosted on Ryan Chen's K3s homelab",
+            "numberOfItems": 1,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Mahjong Tracker",
+                "url": "https://mahjong.uuchen.dev/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -115,7 +184,7 @@
           <p class="eyebrow">Behind the sites</p>
           <h2>A small server.<br />A hands-on playground.</h2>
           <p>
-            K3s is a lightweight version of Kubernetes, the platform that runs
+            K3s is a lightweight version of Kubernetes (k8s), the platform that runs
             these apps. Mine lives in an Ubuntu virtual machine on a Windows PC.
             It’s a place to build useful tools and learn how to run them,
             from the first deployment to everyday updates.
@@ -194,6 +263,7 @@
           <span>Terraform</span><span>Argo CD</span><span>Cloudflare Tunnel</span>
         </div>
         <div class="repo-note">
+          <p>I’m Ryan Chen (Yu You Chen), also known as Ryan, Yu You, UU, UU Chen, and uuchen. This homelab lives at landing.uuchen.dev; my personal website is <a class="text-link" href="https://uuchen.dev" target="_blank" rel="noopener noreferrer">uuchen.dev <span aria-hidden="true">↗</span></a>.</p>
           <p>All the repositories behind this homelab, from infrastructure to apps, live in the <strong>ryanyychen-home</strong> GitHub organization.</p>
           <a class="text-link" href="https://github.com/ryanyychen-home" target="_blank" rel="noopener noreferrer">Browse all homelab repositories <span aria-hidden="true">↗</span></a>
         </div>

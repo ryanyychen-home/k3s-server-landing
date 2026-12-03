@@ -5,6 +5,18 @@ The [README](../README.md) mirrors the visitor-facing content in
 tables, and links. Keep both versions in sync when updating the landing page so
 reviewers can read the same information even when the server is offline.
 
+## Search metadata
+
+`site/index.html` includes a canonical URL, search and social descriptions, and
+JSON-LD describing the site, Ryan Chen's name variants, and the hosted app list.
+Keep these descriptions and the JSON-LD `ItemList` in sync with visible content
+when adding apps. The requested keyword spellings are included in metadata;
+Google does not use the meta keywords tag for ranking.
+
+`site/robots.txt` allows crawling and points to `site/sitemap.xml`. If the landing
+page moves to another hostname, update these files together with the canonical,
+Open Graph URL, and JSON-LD URLs. Only list public pages in the sitemap.
+
 To list another deployed app, add a `site-card` article to the `site-grid` in
 `site/index.html`. Include its name, description, public HTTPS address, and a
 separate repository link. External links open in new tabs. The
