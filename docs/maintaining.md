@@ -59,8 +59,13 @@ Check `/`, `/index.html`, and the asset URLs for `Cache-Control: no-cache`, then
 `If-None-Match` header containing the response's ETag to verify a `304` response.
 The publishing workflow checks this in the built container before updating the
 deployment manifest, including with the production read-only filesystem.
-Cloudflare cache rules must respect the origin cache policy for this hostname;
-an explicit edge or browser TTL override can defeat revalidation.
+Cloudflare must preserve `no-cache` for HTML. It currently sets a four-hour
+browser TTL for CSS, SVG, and JavaScript even when the origin asks for
+revalidation. Content-hashed URLs make that safe: changed asset contents get a
+new address in the revalidated HTML. Public checks should verify HTML's cache
+policy and compare each versioned asset's content hash with its filename.
+Cloudflare may omit ETag on compressed HTML; use Last-Modified as the validator
+in that case.
 
 This policy applies once the browser receives the updated HTML. Existing cached
 HTML may require a one-time refresh during the transition. An already-open page
