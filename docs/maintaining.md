@@ -34,6 +34,38 @@ Then visit <http://localhost:8080/>.
 
 ## Kubernetes deployment
 
+The container uses `nginx/default.conf` to serve every site file with
+`Cache-Control: no-cache`. Browsers may store files but must revalidate them before
+reuse during normal navigation. Nginx keeps ETag and Last-Modified validators,
+allowing unchanged files to return `304 Not Modified` without a response body.
+`site/freshness.js` also reloads pages restored from the back/forward cache, which
+otherwise bypasses HTTP revalidation. It does not reload normal page visits.
+
+The Docker build gives CSS, the favicon, and the history-restoration script
+content-hashed URLs in the generated HTML. An asset change produces a new URL,
+avoiding old copies cached before this policy was enabled. Original filenames
+remain available for local preview and older pages. Generated assets stay in
+the container image; source files do not need manual version bumps.
+
+The Python preview server above does not load the nginx configuration. To check
+the production cache policy locally with Docker:
+
+```sh
+docker build -t k3s-server-landing:preview .
+docker run --rm -p 127.0.0.1:8081:8080 k3s-server-landing:preview
+```
+
+Check `/`, `/index.html`, and the asset URLs for `Cache-Control: no-cache`, then send an
+`If-None-Match` header containing the response's ETag to verify a `304` response.
+The publishing workflow checks this in the built container before updating the
+deployment manifest, including with the production read-only filesystem.
+Cloudflare cache rules must respect the origin cache policy for this hostname;
+an explicit edge or browser TTL override can defeat revalidation.
+
+This policy applies once the browser receives the updated HTML. Existing cached
+HTML may require a one-time refresh during the transition. An already-open page
+is not live-updated when a deployment completes.
+
 GitHub Actions builds `site/` into an unprivileged nginx image and publishes it
 to GitHub Container Registry. The workflow tags the image with the Git commit,
 updates `k8s/deployment.yaml`, and commits that immutable version back to `main`.

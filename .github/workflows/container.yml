@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - site/**
+      - nginx/**
       - Dockerfile
       - .dockerignore
       - .github/workflows/container.yml
@@ -50,6 +51,34 @@ jobs:
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}
+
+      - name: Verify cache policy before deploying
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --detach --name landing-cache-check \
+            --read-only --tmpfs /tmp:rw,size=16m \
+            --cap-drop ALL --security-opt no-new-privileges \
+            --publish 127.0.0.1:8081:8080 "${IMAGE}:${GITHUB_SHA}"
+          trap 'docker rm --force landing-cache-check >/dev/null' EXIT
+          base=http://127.0.0.1:8081
+          curl --fail --silent --show-error --retry 10 --retry-connrefused \
+            --retry-delay 1 "$base/" > /tmp/landing.html
+          css=$(grep -oE '/styles\.[0-9a-f]{16}\.css' /tmp/landing.html)
+          icon=$(grep -oE '/favicon\.[0-9a-f]{16}\.svg' /tmp/landing.html)
+          script=$(grep -oE '/freshness\.[0-9a-f]{16}\.js' /tmp/landing.html)
+          for route in / /index.html "$css" "$icon" "$script" /robots.txt /sitemap.xml; do
+            curl --fail --silent --show-error --dump-header /tmp/landing-headers \
+              --output /dev/null "$base$route"
+            tr -d '\r' < /tmp/landing-headers | grep -qi '^cache-control: no-cache$'
+            etag=$(tr -d '\r' < /tmp/landing-headers | sed -n 's/^[Ee][Tt][Aa][Gg]: //p')
+            test -n "$etag"
+            status=$(curl --silent --show-error --dump-header /tmp/landing-headers \
+              --output /dev/null --write-out '%{http_code}' \
+              --header "If-None-Match: $etag" "$base$route")
+            test "$status" = 304
+            tr -d '\r' < /tmp/landing-headers | grep -qi '^cache-control: no-cache$'
+          done
 
       - name: Record immutable image version
         env:
