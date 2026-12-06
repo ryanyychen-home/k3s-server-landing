@@ -62,8 +62,8 @@ jobs:
             --publish 127.0.0.1:8081:8080 "${IMAGE}:${GITHUB_SHA}"
           trap 'docker rm --force landing-cache-check >/dev/null' EXIT
           base=http://127.0.0.1:8081
-          curl --fail --silent --show-error --retry 10 --retry-connrefused \
-            --retry-delay 1 "$base/" > /tmp/landing.html
+          curl --fail --silent --show-error --retry 10 --retry-all-errors \
+            --retry-delay 1 --max-time 5 --output /tmp/landing.html "$base/"
           css=$(grep -oE '/styles\.[0-9a-f]{16}\.css' /tmp/landing.html)
           icon=$(grep -oE '/favicon\.[0-9a-f]{16}\.svg' /tmp/landing.html)
           script=$(grep -oE '/freshness\.[0-9a-f]{16}\.js' /tmp/landing.html)
