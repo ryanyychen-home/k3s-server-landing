@@ -47,7 +47,7 @@ section[id] { scroll-margin-top: 28px; }
 nav { display: flex; gap: 28px; color: var(--muted); font-size: 0.9rem; }
 nav a, footer a { transition: color 160ms ease; }
 nav a:hover, footer a:hover { color: var(--blue); }
-.nav-repos { color: var(--blue); font-weight: 700; }
+.nav-highlight { color: var(--blue); font-weight: 700; }
 
 .hero { min-height: 530px; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 64px; align-items: center; padding-block: 74px; }
 .eyebrow { margin: 0 0 18px; color: var(--blue); font-family: var(--mono); font-size: 0.77rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
