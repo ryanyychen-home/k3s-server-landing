@@ -39,6 +39,14 @@ activates a node. Escape and Close dismiss the notes and return focus to the
 originating node. Small screens keep the map inside a labeled horizontal scroll
 region instead of compressing nodes.
 
+The hero card's Topology, Ingress, and Delivery links open the K3s, Traefik, and
+Argo CD explanations. If the node is filtered out, its relevant category is
+enabled without clearing other filters. Focus moves to the explanation heading;
+Close or Escape returns it to the hero link. Component fragments also work on
+direct visits. The inner k3s-server card opens the server repository in a new
+tab. Only that inner card and the three section links are interactive; the outer
+card has no click action or hover highlight.
+
 Nodes carry `data-node`, `data-x`, and `data-y` attributes. SVG connection groups
 carry `data-from`, `data-to`, and `data-connection` attributes. Every node has one
 matching component note. When changing the graph, update the SVG routes, the

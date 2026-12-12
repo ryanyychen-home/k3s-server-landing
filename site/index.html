@@ -187,11 +187,7 @@
           </p>
         </div>
 
-        <a
-          class="cluster-card"
-          href="#architecture"
-          aria-label="Explore how the home server works"
-        >
+        <div class="cluster-card">
           <div class="cluster-card-top">
             <span class="window-dots" aria-hidden="true"
               ><i></i><i></i><i></i
@@ -199,31 +195,57 @@
             <span>built at home / shared on the web</span>
           </div>
           <div class="terminal-line">Small footprint. Room to experiment.</div>
-          <div class="node-row">
+          <a
+            class="node-row"
+            href="https://github.com/ryanyychen-home/k3s-server"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View k3s-server repository on GitHub (opens in a new tab)"
+          >
             <div>
               <strong>k3s-server</strong>
               <span>Personal apps · hands-on learning</span>
             </div>
-            <span class="ready">Homelab</span>
-          </div>
+            <span class="ready"
+              >Homelab <span aria-hidden="true">↗</span></span
+            >
+          </a>
           <dl class="cluster-stats">
             <div>
               <dt>Topology</dt>
-              <dd>Single node</dd>
+              <dd>
+                <a
+                  href="#component-k3s"
+                  data-open-component="k3s"
+                  aria-label="Explore topology: Single node"
+                  >Single node <span aria-hidden="true">↓</span></a
+                >
+              </dd>
             </div>
             <div>
               <dt>Ingress</dt>
-              <dd>Traefik</dd>
+              <dd>
+                <a
+                  href="#component-traefik"
+                  data-open-component="traefik"
+                  aria-label="Explore ingress: Traefik"
+                  >Traefik <span aria-hidden="true">↓</span></a
+                >
+              </dd>
             </div>
             <div>
               <dt>Delivery</dt>
-              <dd>Argo CD</dd>
+              <dd>
+                <a
+                  href="#component-argocd"
+                  data-open-component="argocd"
+                  aria-label="Explore delivery: Argo CD"
+                  >Argo CD <span aria-hidden="true">↓</span></a
+                >
+              </dd>
             </div>
           </dl>
-          <span class="cluster-card-action"
-            >Explore the server <span aria-hidden="true">↓</span></span
-          >
-        </a>
+        </div>
       </section>
 
       <section

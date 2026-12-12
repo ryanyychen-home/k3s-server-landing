@@ -16,13 +16,13 @@ Curious how it’s built? Explore the apps, infrastructure, and deployment confi
 >
 > Small footprint. Room to experiment.
 >
-> **k3s-server**<br />
+> **[k3s-server ↗](https://github.com/ryanyychen-home/k3s-server)**<br />
 > Personal apps · hands-on learning<br />
 > Homelab
 
 | Topology | Ingress | Delivery |
 | --- | --- | --- |
-| Single node | Traefik | Argo CD |
+| [Single node](#component-k3s) | [Traefik](#component-traefik) | [Argo CD](#component-argocd) |
 
 [Explore the server ↓](#architecture)
 
@@ -167,6 +167,8 @@ Runs on the OVH VPS and supplies the operating-system environment for K3s.
 <details>
 <summary><strong>K3s</strong> · Kubernetes runtime</summary>
 
+<a id="component-k3s"></a>
+
 
 One node. The control plane and the workloads.
 
@@ -257,6 +259,8 @@ Receives images from GitHub Actions. K3s pulls the referenced images when the wo
 <details>
 <summary><strong>Argo CD</strong> · GitOps reconciler</summary>
 
+<a id="component-argocd"></a>
+
 
 Keep the cluster aligned with Git.
 
@@ -328,6 +332,8 @@ Receives HTTPS requests from visitors and forwards them to Traefik. Administrati
 
 <details>
 <summary><strong>Traefik</strong> · Ingress routing</summary>
+
+<a id="component-traefik"></a>
 
 
 The hostname decides where a request goes.

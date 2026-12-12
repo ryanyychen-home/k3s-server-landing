@@ -64,23 +64,26 @@ h1 { max-width: 760px; margin-bottom: 24px; font-size: clamp(3.2rem, 6.6vw, 6.25
 .button.primary { color: #04111b; background: var(--blue); border-color: var(--blue); }
 .button.secondary { background: rgba(255, 255, 255, 0.025); }
 
-.cluster-card { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, rgba(17, 35, 58, 0.96), rgba(9, 20, 35, 0.94)); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.34); transform: rotate(1.2deg); transition: border-color 160ms ease, box-shadow 160ms ease; }
-.cluster-card:hover, .cluster-card:focus-visible { border-color: var(--blue); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.34), 0 0 24px rgba(94, 200, 255, 0.12); }
-.cluster-card-action { display: flex; justify-content: space-between; align-items: center; padding: 14px 22px; border-top: 1px solid var(--line); color: var(--blue); font: 700 0.75rem var(--mono); }
+.cluster-card { position: relative; display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, rgba(17, 35, 58, 0.96), rgba(9, 20, 35, 0.94)); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.34); transform: rotate(1.2deg); }
 .cluster-card-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 17px; border-bottom: 1px solid var(--line); color: var(--muted); font-family: var(--mono); font-size: 0.72rem; }
 .window-dots { display: flex; gap: 6px; }
 .window-dots i { width: 7px; height: 7px; border-radius: 50%; background: #36516e; }
 .window-dots i:first-child { background: #ff7c77; }
 .terminal-line { padding: 24px 22px 10px; color: #bdd0e5; font-family: var(--mono); font-size: 0.8rem; }
 .terminal-line span { color: var(--green); }
-.node-row { display: flex; align-items: center; justify-content: space-between; margin: 10px 22px 22px; padding: 17px; border: 1px solid var(--line); border-radius: 12px; background: rgba(3, 12, 23, 0.42); }
+.node-row { display: flex; align-items: center; justify-content: space-between; margin: 10px 22px 22px; padding: 17px; border: 1px solid var(--line); border-radius: 12px; background: rgba(3, 12, 23, 0.42); transition: border-color 160ms ease, background 160ms ease; }
+.node-row:hover, .node-row:focus-visible { border-color: var(--blue); background: rgba(94, 200, 255, 0.08); }
 .node-row div { display: grid; }
 .node-row strong { font-family: var(--mono); font-size: 0.85rem; }
 .node-row div span { color: var(--muted); font-size: 0.73rem; }
 .ready { padding: 4px 9px; border: 1px solid rgba(101, 230, 165, 0.25); border-radius: 999px; color: var(--green); background: rgba(101, 230, 165, 0.07); font-family: var(--mono); font-size: 0.67rem; }
 .cluster-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-top: 1px solid var(--line); }
-.cluster-stats div { display: grid; gap: 3px; padding: 16px; border-right: 1px solid var(--line); }
+.cluster-stats div { position: relative; z-index: 1; display: grid; gap: 3px; padding: 16px; border-right: 1px solid var(--line); }
 .cluster-stats div:last-child { border-right: 0; }
+.cluster-stats a::after { content: ""; position: absolute; inset: 0; }
+.cluster-stats div:has(a:hover), .cluster-stats div:focus-within { background: rgba(94, 200, 255, 0.1); }
+.cluster-stats a:hover, .cluster-stats a:focus-visible { color: var(--blue); }
+.cluster-stats dd span { color: var(--blue); margin-left: 5px; }
 .cluster-stats dt { color: var(--muted); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; }
 .cluster-stats dd { margin: 0; font-family: var(--mono); font-size: 0.73rem; }
 

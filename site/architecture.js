@@ -687,4 +687,51 @@
   });
   applyFilters();
   explorer.classList.add('is-enhanced');
+
+  function openComponent(id, trigger = null) {
+    const node = nodes.find((node) => node.dataset.node === id);
+    const note = notes.find((note) => note.dataset.component === id);
+    if (!node || !note) return;
+    filterRevision++;
+    stopAnimations();
+    if (node.hidden) {
+      const category =
+        { k3s: 'hosting', traefik: 'traffic', argocd: 'delivery' }[id] ||
+        edges.find((edge) => edge.dataset.from === id || edge.dataset.to === id)
+          ?.dataset.connection;
+      const filter = filters.find((input) => input.value === category);
+      if (filter) filter.checked = true;
+      applyFilters();
+    }
+    selectNode(id, trigger || node);
+    const heading = note.querySelector('h3');
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    (compactViewport.matches ? explorer : note).scrollIntoView({
+      block: 'start',
+      behavior: motionPreference.matches ? 'auto' : 'smooth',
+    });
+  }
+
+  document.querySelectorAll('[data-open-component]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      openComponent(link.dataset.openComponent, link);
+    });
+  });
+  function openLinkedComponent() {
+    if (location.hash.startsWith('#component-'))
+      openComponent(location.hash.slice('#component-'.length));
+  }
+  window.addEventListener('hashchange', openLinkedComponent);
+  openLinkedComponent();
 })();
