@@ -5,6 +5,86 @@ The [README](../README.md) mirrors the visitor-facing content in
 tables, and links. Keep both versions in sync when updating the landing page so
 reviewers can read the same information even when the server is offline.
 
+## Interactive architecture
+
+The architecture section is one branching map with shared nodes and directed
+connections for hosting, deployments, public traffic, and monitoring. `site/architecture.js`
+controls node selection, connection highlighting, and expandable component notes.
+Markup and explanations live in `site/index.html`; without JavaScript, the full
+map and all notes stay visible. The README includes the same relationships in a
+Mermaid diagram and the same component explanations in collapsible sections.
+
+The Filter diagram controls are native, labeled checkboxes for Hosting,
+Deployment, Web traffic, and Monitoring. All start selected. Any combination is allowed;
+the visible graph is the union of connections in the checked categories and
+their endpoint nodes. Unrelated nodes and connections are hidden. Filtered
+layouts compact the remaining graph and update connection routes, keyboard
+positions, screen-reader descriptions, and a live component/connection count.
+Clearing every checkbox shows an empty state with instructions.
+
+Filter transitions fade outgoing nodes and routes for 140 ms, then fade incoming
+nodes and routes for 220 ms. Retained nodes move to their new positions in
+260 ms, so the complete transition takes at most 400 ms. There is no animation
+on initial page load. Rapid filter changes cancel unfinished transitions and
+apply the latest selection. `prefers-reduced-motion: reduce` disables all diagram
+animations and CSS transitions. Enabling that preference during a transition
+cancels the animation and applies the final filtered state immediately.
+
+Click a node to highlight its visible incoming and outgoing connections and open
+its explanation. Click again, or click blank diagram space, to collapse it.
+Clicking the background does not change filters. A filter change closes notes
+only if their component disappears. Arrow keys move spatially between visible
+nodes; Home and End move to the first or last visible item. Enter or Space
+activates a node. Escape and Close dismiss the notes and return focus to the
+originating node. Small screens keep the map inside a labeled horizontal scroll
+region instead of compressing nodes.
+
+Nodes carry `data-node`, `data-x`, and `data-y` attributes. SVG connection groups
+carry `data-from`, `data-to`, and `data-connection` attributes. Every node has one
+matching component note. When changing the graph, update the SVG routes, the
+screen-reader connection list, and the README Mermaid diagram together.
+The filtered layouts and route overrides in `site/architecture.js` should be
+checked for all 16 category combinations after adding or moving components.
+
+Labels are collected into a separate SVG layer above the routes. After filtering
+or resizing, placement checks cards, section headings, other labels, and sampled
+points on unrelated routes. Wider labels are placed first. Labels retain their
+connection highlighting, filter visibility, and animation behavior. Leave room in
+the routes themselves; placement cannot resolve every crowded layout.
+
+The collision checks passed for all 16 filter combinations at 1366×650,
+1280×720, 1366×768, and 1100×800: no label/card, label/heading, label/label,
+or unrelated route/label intersections. The complete panel with the K3s
+explanation remains about 593 pixels high at 1366×650.
+
+Prometheus and Grafana form the monitoring branch. Prometheus connects to the
+cluster/exporter, Mahjong, ingress, and tunnel metric targets; Grafana queries
+Prometheus. Both run in K3s. Monitoring-only has a compact dedicated layout;
+mixed monitoring selections retain the shared overview layout. Source details
+come from `k3s-server/docs/monitoring.md` and the two Argo CD Applications.
+The Prometheus UI and Grafana dashboard links require Cloudflare Access and
+must not be presented as anonymously accessible apps.
+
+On viewports at least 1180 CSS pixels wide, the explorer uses a compact laptop
+layout. Node widths, node text sizes, and line thickness are retained; vertical coordinates
+and SVG paths are compressed according to viewport height. Node cards omit their
+decorative symbols, and the explanation uses a compact two-column layout.
+Opening a node aligns the complete panel with the viewport when necessary;
+reduced-motion mode makes that alignment immediate. The `#architecture` anchor
+points directly to the explorer, with the introductory overview above it.
+
+All 16 explanations were verified with every category selected at 1366×768,
+1280×720, and 1366×650. The largest panel heights were approximately 662, 639,
+and 593 pixels respectively, including filters, the complete chart, and the open
+explanation. All 16 filter combinations were checked at 1366×650, without
+horizontal scrolling or clipped node text. Narrower viewports keep the larger,
+scrollable map rather than forcing small text. Recheck these bounds when adding
+components or longer explanations.
+
+The current runtime diagram reflects production on OVH Cloud and Ubuntu. The
+retired Windows / Hyper-V setup is historical context, not the active host.
+Check the server repository before changing the diagram's relationships.
+
 ## Search metadata
 
 `site/index.html` includes a canonical URL, search and social descriptions, and
@@ -41,7 +121,7 @@ allowing unchanged files to return `304 Not Modified` without a response body.
 `site/freshness.js` also reloads pages restored from the back/forward cache, which
 otherwise bypasses HTTP revalidation. It does not reload normal page visits.
 
-The Docker build gives CSS, the favicon, and the history-restoration script
+The Docker build gives CSS, the favicon, and both site scripts
 content-hashed URLs in the generated HTML. An asset change produces a new URL,
 avoiding old copies cached before this policy was enabled. Original filenames
 remain available for local preview and older pages. Generated assets stay in

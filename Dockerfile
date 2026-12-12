@@ -10,7 +10,7 @@ COPY --chown=101:101 site/ /usr/share/nginx/html/
 USER root
 RUN set -eu; \
     cd /usr/share/nginx/html; \
-    for asset in styles.css favicon.svg freshness.js; do \
+    for asset in styles.css favicon.svg freshness.js architecture.js; do \
       hash="$(sha256sum "$asset" | cut -c1-16)"; \
       versioned="${asset%.*}.${hash}.${asset##*.}"; \
       cp "$asset" "$versioned"; \
