@@ -19,7 +19,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: ghcr.io/ryanyychen-home/k3s-server-landing:aa7bdaf315c79d743152d97be9db8e3810a0bf27
+          image: ghcr.io/ryanyychen-home/k3s-server-landing:e99430cc543f7553c321d093af34d008e953eb61
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
