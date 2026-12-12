@@ -24,6 +24,8 @@ Curious how it’s built? Explore the apps, infrastructure, and deployment confi
 | --- | --- | --- |
 | Single node | Traefik | Argo CD |
 
+[Explore the server ↓](#architecture)
+
 ---
 
 <a id="sites"></a>

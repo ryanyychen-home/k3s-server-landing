@@ -64,7 +64,9 @@ h1 { max-width: 760px; margin-bottom: 24px; font-size: clamp(3.2rem, 6.6vw, 6.25
 .button.primary { color: #04111b; background: var(--blue); border-color: var(--blue); }
 .button.secondary { background: rgba(255, 255, 255, 0.025); }
 
-.cluster-card { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, rgba(17, 35, 58, 0.96), rgba(9, 20, 35, 0.94)); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.34); transform: rotate(1.2deg); }
+.cluster-card { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, rgba(17, 35, 58, 0.96), rgba(9, 20, 35, 0.94)); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.34); transform: rotate(1.2deg); transition: border-color 160ms ease, box-shadow 160ms ease; }
+.cluster-card:hover, .cluster-card:focus-visible { border-color: var(--blue); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.34), 0 0 24px rgba(94, 200, 255, 0.12); }
+.cluster-card-action { display: flex; justify-content: space-between; align-items: center; padding: 14px 22px; border-top: 1px solid var(--line); color: var(--blue); font: 700 0.75rem var(--mono); }
 .cluster-card-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 17px; border-bottom: 1px solid var(--line); color: var(--muted); font-family: var(--mono); font-size: 0.72rem; }
 .window-dots { display: flex; gap: 6px; }
 .window-dots i { width: 7px; height: 7px; border-radius: 50%; background: #36516e; }
