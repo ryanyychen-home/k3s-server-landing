@@ -34,7 +34,7 @@ Hosted here
 
 ## Small projects. Real uses.
 
-The apps this server was built for. Start with Mahjong, and check back as the collection grows.
+The apps this server was built for. Track a Mahjong night or practice poker strategy with RangeLab.
 
 ### [Mahjong Tracker](https://mahjong.uuchen.dev)
 
@@ -51,13 +51,20 @@ Keep game night in order. Record results, compare rankings and trends, and work 
 
 **[Open app ↗](https://mahjong.uuchen.dev)** · [Repository ↗](https://github.com/ryanyychen-home/mahjong-tracker)
 
-Always a work in progress
+### [RangeLab](https://poker.uuchen.dev)
 
-### One server.<br />More ideas to come.
+**Learn and play**<br />
+Poker GTO trainer
 
-This is where new apps land as I build and deploy them. Each project is another chance to make something useful and learn along the way.
+Practice GTO decisions in different poker spots, learn the strategy behind each choice, and play for fun. Study solved heads-up spots or play full hands against simulated opponents.
 
-[Meet the person behind it ↗](https://uuchen.dev)
+- GTO study spots
+- Full-hand practice
+- Decision feedback
+
+[poker.uuchen.dev](https://poker.uuchen.dev)
+
+**[Open app ↗](https://poker.uuchen.dev)** · [Repository ↗](https://github.com/ryanyychen-home/poker-gto-trainer)
 
 ---
 
@@ -87,6 +94,7 @@ flowchart LR
   apps["Applications"]
   landing["Landing page"]
   mahjong["Mahjong Tracker"]
+  poker["RangeLab"]
   git["Git repositories"]
   actions["GitHub Actions"]
   ghcr["GHCR"]
@@ -103,6 +111,7 @@ flowchart LR
   k3s -->|"Runs the ingress controller"| traefik
   apps -->|"Runs the landing page"| landing
   apps -->|"Runs Mahjong Tracker"| mahjong
+  apps -->|"Runs the poker practice app"| poker
   git -.->|"Triggers builds"| actions
   actions -.->|"Publishes container images"| ghcr
   ghcr -.->|"Supplies referenced container images"| k3s
@@ -192,7 +201,7 @@ The useful things at the end of the stack.
 
 **In this setup**
 
-Mahjong Tracker and this landing page run as Kubernetes workloads. Each app repository owns its deployment manifests, Service, and Ingress. Mahjong also uses persistent storage for its SQLite database and daily backup snapshots.
+Mahjong Tracker, RangeLab, and this landing page run as Kubernetes workloads. Each app repository owns its deployment manifests, Service, and Ingress. Mahjong also uses persistent storage for its SQLite database and daily backup snapshots.
 
 **How it connects**
 
@@ -302,7 +311,7 @@ A hostname is the front door.
 
 **In this setup**
 
-Visitors open an app hostname such as mahjong.uuchen.dev or landing.uuchen.dev over HTTPS. The personal website at uuchen.dev is hosted separately and is not served by this cluster.
+Visitors open an app hostname such as mahjong.uuchen.dev, poker.uuchen.dev, or landing.uuchen.dev over HTTPS. The personal website at uuchen.dev is hosted separately and is not served by this cluster.
 
 **How it connects**
 
@@ -381,6 +390,23 @@ Mahjong Tracker records session results, rankings, trends, and settlements. Its 
 A separate workload in K3s with its own Service and Ingress hostname, reached through the same Cloudflare and Traefik entry path.
 
 [Open the repository ↗](https://github.com/ryanyychen-home/mahjong-tracker)
+
+</details>
+
+<details>
+<summary><strong>RangeLab</strong> · Poker GTO practice</summary>
+
+Practice GTO decisions. Learn by playing.
+
+**In this setup**
+
+Study solved heads-up spots with precomputed action frequencies and expected-value differences, or practice full hands against simulated opponents. RangeLab is for learning GTO strategy in different situations and playing for fun.
+
+**How it connects**
+
+Runs as a static site in K3s at poker.uuchen.dev. Decisions and hand simulation run in the browser; solved study data is generated offline on my PC, so the VPS serves the app and data without running a poker solver.
+
+[Open app ↗](https://poker.uuchen.dev) · [Open the repository ↗](https://github.com/ryanyychen-home/poker-gto-trainer)
 
 </details>
 

@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, infrastructure, and GitOps at landing.uuchen.dev."
+      content="Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, RangeLab poker practice, infrastructure, and GitOps at landing.uuchen.dev."
     />
     <meta name="author" content="Ryan Chen (Yu You Chen / UU Chen)" />
     <meta name="robots" content="index, follow" />
     <meta
       name="keywords"
-      content="k8s, k3s, Kubernetes, kubernetes, Ryan, ryan, Ryan Chen, ryan chen, Yu You, yu you, Yu You Chen, yu you chen, UU, uu, UU Chen, uu chen, uuchen, uuchen.dev, landing.uuchen.dev, homelab, self-hosted apps, GitOps, Argo CD, Terraform, Mahjong Tracker"
+      content="k8s, k3s, Kubernetes, kubernetes, Ryan, ryan, Ryan Chen, ryan chen, Yu You, yu you, Yu You Chen, yu you chen, UU, uu, UU Chen, uu chen, uuchen, uuchen.dev, landing.uuchen.dev, homelab, self-hosted apps, GitOps, Argo CD, Terraform, Mahjong Tracker, RangeLab, poker, GTO"
     />
     <link rel="canonical" href="https://landing.uuchen.dev/" />
     <meta property="og:type" content="website" />
@@ -20,7 +20,7 @@
     <meta property="og:title" content="K3s Homelab | Ryan Chen (Yu You Chen)" />
     <meta
       property="og:description"
-      content="Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, infrastructure, and GitOps at landing.uuchen.dev."
+      content="Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, RangeLab poker practice, infrastructure, and GitOps at landing.uuchen.dev."
     />
     <meta property="og:url" content="https://landing.uuchen.dev/" />
     <meta name="twitter:card" content="summary" />
@@ -30,7 +30,7 @@
     />
     <meta
       name="twitter:description"
-      content="Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, infrastructure, and GitOps at landing.uuchen.dev."
+      content="Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, RangeLab poker practice, infrastructure, and GitOps at landing.uuchen.dev."
     />
     <meta name="theme-color" content="#08111f" />
     <title>K3s Homelab | Ryan Chen (Yu You Chen)</title>
@@ -76,7 +76,7 @@
             "@id": "https://landing.uuchen.dev/#webpage",
             "url": "https://landing.uuchen.dev/",
             "name": "K3s Homelab | Ryan Chen (Yu You Chen)",
-            "description": "Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, infrastructure, and GitOps at landing.uuchen.dev.",
+            "description": "Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, RangeLab poker practice, infrastructure, and GitOps at landing.uuchen.dev.",
             "inLanguage": "en",
             "isPartOf": { "@id": "https://landing.uuchen.dev/#website" },
             "author": { "@id": "https://landing.uuchen.dev/#ryan-chen" },
@@ -109,13 +109,19 @@
             "@type": "ItemList",
             "@id": "https://landing.uuchen.dev/#sites",
             "name": "Apps hosted on Ryan Chen's K3s homelab",
-            "numberOfItems": 1,
+            "numberOfItems": 2,
             "itemListElement": [
               {
                 "@type": "ListItem",
                 "position": 1,
                 "name": "Mahjong Tracker",
                 "url": "https://mahjong.uuchen.dev/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "RangeLab",
+                "url": "https://poker.uuchen.dev/"
               }
             ]
           }
@@ -257,8 +263,8 @@
           <p class="eyebrow">Hosted here</p>
           <h2 id="sites-title">Small projects. Real uses.</h2>
           <p>
-            The apps this server was built for. Start with Mahjong, and check
-            back as the collection grows.
+            The apps this server was built for. Track a Mahjong night or
+            practice poker strategy with RangeLab.
           </p>
         </div>
 
@@ -316,23 +322,57 @@
             </div>
           </article>
 
-          <aside class="hub-note">
-            <span class="note-mark" aria-hidden="true">+</span>
-            <p class="eyebrow">Always a work in progress</p>
-            <h3>One server.<br />More ideas to come.</h3>
-            <p>
-              This is where new apps land as I build and deploy them. Each
-              project is another chance to make something useful and learn along
-              the way.
-            </p>
-            <a
-              class="text-link"
-              href="https://uuchen.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Meet the person behind it <span aria-hidden="true">↗</span></a
-            >
-          </aside>
+          <article
+            class="site-card site-card--poker"
+            aria-labelledby="poker-title"
+            aria-describedby="poker-description"
+          >
+            <div class="site-card-top">
+              <span class="app-icon" aria-hidden="true">♠</span
+              ><span class="site-category">Learn and play</span
+              ><span class="site-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <p class="site-name">Poker GTO trainer</p>
+              <h3 id="poker-title">
+                <a
+                  href="https://poker.uuchen.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >RangeLab</a
+                >
+              </h3>
+              <p id="poker-description">
+                Practice GTO decisions in different poker spots, learn the
+                strategy behind each choice, and play for fun. Study solved
+                heads-up spots or play full hands against simulated opponents.
+              </p>
+            </div>
+            <ul class="site-features" aria-label="RangeLab features">
+              <li>GTO study spots</li>
+              <li>Full-hand practice</li>
+              <li>Decision feedback</li>
+            </ul>
+            <div class="site-card-bottom">
+              <span>poker.uuchen.dev</span>
+              <div class="site-card-actions">
+                <a
+                  class="button primary"
+                  href="https://poker.uuchen.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Open app <span aria-hidden="true">↗</span></a
+                ><a
+                  class="button secondary"
+                  href="https://github.com/ryanyychen-home/poker-gto-trainer"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View RangeLab repository on GitHub"
+                  >Repository <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -425,7 +465,7 @@
                 >
               </div>
               <p class="filter-status" role="status" aria-live="polite">
-                16 components · 23 connections shown
+                17 components · 24 connections shown
               </p>
             </fieldset>
             <p class="map-mobile-hint">
@@ -453,7 +493,7 @@
                   >Public access</span
                 ><svg
                   class="tree-lines"
-                  viewBox="0 0 1072 686"
+                  viewBox="0 0 1072 716"
                   aria-hidden="true"
                 >
                   <defs>
@@ -835,6 +875,17 @@
                         tunnel metrics
                       </text>
                     </g>
+                  </g>
+                  <g
+                    class="tree-edge"
+                    data-from="apps"
+                    data-to="poker"
+                    data-connection="hosting"
+                  >
+                    <path
+                      d="M872 178H878Q888 178 888 188V618Q888 628 898 628H904"
+                      marker-end="url(#arrow-hosting)"
+                    />
                   </g></svg
                 ><button
                   type="button"
@@ -1091,6 +1142,22 @@
                   ><span class="node-kind">Monitoring dashboards</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
+                  ></button
+                ><button
+                  type="button"
+                  class="map-node"
+                  data-node="poker"
+                  data-x="904"
+                  data-y="570"
+                  style="left: 904px; top: 570px"
+                  aria-controls="component-poker"
+                  aria-expanded="false"
+                >
+                  <span class="node-symbol" aria-hidden="true">♠</span
+                  ><span class="node-name">RangeLab</span
+                  ><span class="node-kind">Poker GTO practice</span
+                  ><span class="node-prompt"
+                    >Explore <span aria-hidden="true">+</span></span
                   >
                 </button>
               </div>
@@ -1139,6 +1206,7 @@
               <li>Prometheus → Grafana: Query results for dashboards.</li>
               <li>Traefik → Prometheus: Ingress metrics.</li>
               <li>Cloudflare Tunnel → Prometheus: Tunnel connector metrics.</li>
+              <li>Applications → RangeLab: Runs the poker practice app.</li>
             </ul>
             <div class="component-notes" aria-live="polite" aria-atomic="false">
               <p class="component-empty" hidden>
@@ -1317,10 +1385,10 @@
                   <div>
                     <h4>In this setup</h4>
                     <p>
-                      Mahjong Tracker and this landing page run as Kubernetes
-                      workloads. Each app repository owns its deployment
-                      manifests, Service, and Ingress. Mahjong also uses
-                      persistent storage for its SQLite database and daily
+                      Mahjong Tracker, RangeLab, and this landing page run as
+                      Kubernetes workloads. Each app repository owns its
+                      deployment manifests, Service, and Ingress. Mahjong also
+                      uses persistent storage for its SQLite database and daily
                       backup snapshots.
                     </p>
                   </div>
@@ -1620,10 +1688,10 @@
                   <div>
                     <h4>In this setup</h4>
                     <p>
-                      Visitors open an app hostname such as mahjong.uuchen.dev
-                      or landing.uuchen.dev over HTTPS. The personal website at
-                      uuchen.dev is hosted separately and is not served by this
-                      cluster.
+                      Visitors open an app hostname such as mahjong.uuchen.dev,
+                      poker.uuchen.dev, or landing.uuchen.dev over HTTPS. The
+                      personal website at uuchen.dev is hosted separately and is
+                      not served by this cluster.
                     </p>
                   </div>
                   <div>
@@ -1841,6 +1909,68 @@
                       rel="noopener noreferrer"
                       >Open the repository <span aria-hidden="true">↗</span></a
                     >
+                  </div>
+                </div>
+              </article>
+              <article
+                class="component-detail"
+                id="component-poker"
+                aria-labelledby="title-poker"
+                data-component="poker"
+              >
+                <div class="detail-heading">
+                  <div>
+                    <p class="eyebrow">Poker GTO practice</p>
+                    <h3 id="title-poker">RangeLab</h3>
+                  </div>
+                  <button
+                    type="button"
+                    class="detail-close"
+                    aria-label="Close RangeLab explanation"
+                    data-close
+                    hidden
+                  >
+                    Close <span aria-hidden="true">×</span>
+                  </button>
+                </div>
+                <p class="detail-role">
+                  Practice GTO decisions. Learn by playing.
+                </p>
+                <div class="detail-columns">
+                  <div>
+                    <h4>In this setup</h4>
+                    <p>
+                      Study solved heads-up spots with precomputed action
+                      frequencies and expected-value differences, or practice
+                      full hands against simulated opponents. RangeLab is for
+                      learning GTO strategy in different situations and playing
+                      for fun.
+                    </p>
+                  </div>
+                  <div>
+                    <h4>How it connects</h4>
+                    <p>
+                      Runs as a static site in K3s at poker.uuchen.dev.
+                      Decisions and hand simulation run in the browser; solved
+                      study data is generated offline on my PC, so the VPS
+                      serves the app and data without running a poker solver.
+                    </p>
+                    <div class="monitoring-links">
+                      <a
+                        class="text-link"
+                        href="https://poker.uuchen.dev"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Open app <span aria-hidden="true">↗</span></a
+                      ><a
+                        class="text-link"
+                        href="https://github.com/ryanyychen-home/poker-gto-trainer"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Open the repository
+                        <span aria-hidden="true">↗</span></a
+                      >
+                    </div>
                   </div>
                 </div>
               </article>
