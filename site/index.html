@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, RangeLab poker practice, infrastructure, and GitOps at landing.uuchen.dev."
+      content="Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, RangeLab poker practice, Credit Wallet, infrastructure, and GitOps at landing.uuchen.dev."
     />
     <meta name="author" content="Ryan Chen (Yu You Chen / UU Chen)" />
     <meta name="robots" content="index, follow" />
     <meta
       name="keywords"
-      content="k8s, k3s, Kubernetes, kubernetes, Ryan, ryan, Ryan Chen, ryan chen, Yu You, yu you, Yu You Chen, yu you chen, UU, uu, UU Chen, uu chen, uuchen, uuchen.dev, landing.uuchen.dev, homelab, self-hosted apps, GitOps, Argo CD, Terraform, Mahjong Tracker, RangeLab, poker, GTO"
+      content="k8s, k3s, Kubernetes, kubernetes, Ryan, ryan, Ryan Chen, ryan chen, Yu You, yu you, Yu You Chen, yu you chen, UU, uu, UU Chen, uu chen, uuchen, uuchen.dev, landing.uuchen.dev, homelab, self-hosted apps, GitOps, Argo CD, Terraform, Mahjong Tracker, RangeLab, poker, GTO, Credit Wallet, card wallet"
     />
     <link rel="canonical" href="https://landing.uuchen.dev/" />
     <meta property="og:type" content="website" />
@@ -20,7 +20,7 @@
     <meta property="og:title" content="K3s Homelab | Ryan Chen (Yu You Chen)" />
     <meta
       property="og:description"
-      content="Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, RangeLab poker practice, infrastructure, and GitOps at landing.uuchen.dev."
+      content="Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, RangeLab poker practice, Credit Wallet, infrastructure, and GitOps at landing.uuchen.dev."
     />
     <meta property="og:url" content="https://landing.uuchen.dev/" />
     <meta name="twitter:card" content="summary" />
@@ -30,7 +30,7 @@
     />
     <meta
       name="twitter:description"
-      content="Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, RangeLab poker practice, infrastructure, and GitOps at landing.uuchen.dev."
+      content="Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, RangeLab poker practice, Credit Wallet, infrastructure, and GitOps at landing.uuchen.dev."
     />
     <meta name="theme-color" content="#08111f" />
     <title>K3s Homelab | Ryan Chen (Yu You Chen)</title>
@@ -69,20 +69,34 @@
             "name": "K3s Homelab",
             "description": "Ryan Chen's personal K3s and Kubernetes (k8s) homelab and self-hosted project hub.",
             "inLanguage": "en",
-            "creator": { "@id": "https://landing.uuchen.dev/#ryan-chen" }
+            "creator": {
+              "@id": "https://landing.uuchen.dev/#ryan-chen"
+            }
           },
           {
             "@type": "WebPage",
             "@id": "https://landing.uuchen.dev/#webpage",
             "url": "https://landing.uuchen.dev/",
             "name": "K3s Homelab | Ryan Chen (Yu You Chen)",
-            "description": "Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, RangeLab poker practice, infrastructure, and GitOps at landing.uuchen.dev.",
+            "description": "Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, RangeLab poker practice, Credit Wallet, infrastructure, and GitOps at landing.uuchen.dev.",
             "inLanguage": "en",
-            "isPartOf": { "@id": "https://landing.uuchen.dev/#website" },
-            "author": { "@id": "https://landing.uuchen.dev/#ryan-chen" },
+            "isPartOf": {
+              "@id": "https://landing.uuchen.dev/#website"
+            },
+            "author": {
+              "@id": "https://landing.uuchen.dev/#ryan-chen"
+            },
             "about": [
-              { "@type": "Thing", "name": "K3s", "alternateName": "k3s" },
-              { "@type": "Thing", "name": "Kubernetes", "alternateName": "k8s" }
+              {
+                "@type": "Thing",
+                "name": "K3s",
+                "alternateName": "k3s"
+              },
+              {
+                "@type": "Thing",
+                "name": "Kubernetes",
+                "alternateName": "k8s"
+              }
             ],
             "keywords": [
               "k8s",
@@ -103,13 +117,15 @@
               "uuchen.dev",
               "landing.uuchen.dev"
             ],
-            "mainEntity": { "@id": "https://landing.uuchen.dev/#sites" }
+            "mainEntity": {
+              "@id": "https://landing.uuchen.dev/#sites"
+            }
           },
           {
             "@type": "ItemList",
             "@id": "https://landing.uuchen.dev/#sites",
             "name": "Apps hosted on Ryan Chen's K3s homelab",
-            "numberOfItems": 2,
+            "numberOfItems": 3,
             "itemListElement": [
               {
                 "@type": "ListItem",
@@ -122,6 +138,12 @@
                 "position": 2,
                 "name": "RangeLab",
                 "url": "https://poker.uuchen.dev/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Credit Wallet",
+                "url": "https://cards.uuchen.dev/preview/"
               }
             ]
           }
@@ -263,8 +285,8 @@
           <p class="eyebrow">Hosted here</p>
           <h2 id="sites-title">Small projects. Real uses.</h2>
           <p>
-            The apps this server was built for. Track a Mahjong night or
-            practice poker strategy with RangeLab.
+            The apps this server was built for. Track a Mahjong night, practice
+            poker strategy, or organize a credit card wallet.
           </p>
         </div>
 
@@ -373,6 +395,68 @@
               </div>
             </div>
           </article>
+          <article
+            class="site-card site-card--wallet"
+            aria-labelledby="wallet-title"
+            aria-describedby="wallet-description"
+          >
+            <div class="site-card-top">
+              <span class="app-icon" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="32"
+                  height="32"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <rect x="2.5" y="4.5" width="19" height="15" rx="3" />
+                  <path d="M3 9h18M6 15h4" /></svg></span
+              ><span class="site-category">Everyday organization</span
+              ><span class="site-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <p class="site-name">Private credit card tracker</p>
+              <h3 id="wallet-title">
+                <a
+                  href="https://cards.uuchen.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Credit Wallet</a
+                >
+              </h3>
+              <p id="wallet-description">
+                Keep credit cards, benefits, statement transactions, and
+                spending organized in one private wallet. Review statement
+                imports before saving, or explore the read-only public preview
+                with fictional data.
+              </p>
+            </div>
+            <ul class="site-features" aria-label="Credit Wallet features">
+              <li>Card benefits</li>
+              <li>Statement review</li>
+              <li>Spending summaries</li>
+            </ul>
+            <div class="site-card-bottom">
+              <span>cards.uuchen.dev</span>
+              <div class="site-card-actions">
+                <a
+                  class="button primary"
+                  href="https://cards.uuchen.dev/preview/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Preview app <span aria-hidden="true">↗</span></a
+                ><a
+                  class="button secondary"
+                  href="https://github.com/ryanyychen-home/card-wallet"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Credit Wallet repository on GitHub"
+                  >Repository <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -465,7 +549,7 @@
                 >
               </div>
               <p class="filter-status" role="status" aria-live="polite">
-                17 components · 24 connections shown
+                18 components · 25 connections shown
               </p>
             </fieldset>
             <p class="map-mobile-hint">
@@ -694,7 +778,7 @@
                       d="M520 460H558Q568 460 568 450V350"
                       marker-end="url(#arrow-delivery)"
                     />
-                    <g class="edge-label" transform="translate(568 460)">
+                    <g class="edge-label" transform="translate(590 460)">
                       <rect x="-35" y="-9" width="70" height="18" rx="5" />
                       <text text-anchor="middle" dominant-baseline="central">
                         bootstraps
@@ -846,7 +930,7 @@
                       d="M624 540V524Q624 514 634 514H790Q800 514 800 504V488"
                       marker-end="url(#arrow-monitoring)"
                     />
-                    <g class="edge-label" transform="translate(702 514)">
+                    <g class="edge-label" transform="translate(770 529)">
                       <rect
                         x="-55.75"
                         y="-9"
@@ -866,7 +950,7 @@
                     data-connection="monitoring"
                   >
                     <path
-                      d="M272 656V666Q272 676 282 676H854Q864 676 864 666V488"
+                      d="M272 656V696Q272 706 282 706H870Q880 706 880 696V470Q880 460 872 460"
                       marker-end="url(#arrow-monitoring)"
                     />
                     <g class="edge-label" transform="translate(476 676)">
@@ -884,6 +968,17 @@
                   >
                     <path
                       d="M872 178H878Q888 178 888 188V618Q888 628 898 628H904"
+                      marker-end="url(#arrow-hosting)"
+                    />
+                  </g>
+                  <g
+                    class="tree-edge"
+                    data-from="apps"
+                    data-to="wallet"
+                    data-connection="hosting"
+                  >
+                    <path
+                      d="M872 178H878Q888 178 888 188V618Q888 628 878 628H872"
                       marker-end="url(#arrow-hosting)"
                     />
                   </g></svg
@@ -1158,6 +1253,22 @@
                   ><span class="node-kind">Poker GTO practice</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
+                  ></button
+                ><button
+                  type="button"
+                  class="map-node"
+                  data-node="wallet"
+                  data-x="728"
+                  data-y="570"
+                  style="left: 728px; top: 570px"
+                  aria-controls="component-wallet"
+                  aria-expanded="false"
+                >
+                  <span class="node-symbol" aria-hidden="true">CARD</span
+                  ><span class="node-name">Credit Wallet</span
+                  ><span class="node-kind">Private card tracker</span
+                  ><span class="node-prompt"
+                    >Explore <span aria-hidden="true">+</span></span
                   >
                 </button>
               </div>
@@ -1207,6 +1318,10 @@
               <li>Traefik → Prometheus: Ingress metrics.</li>
               <li>Cloudflare Tunnel → Prometheus: Tunnel connector metrics.</li>
               <li>Applications → RangeLab: Runs the poker practice app.</li>
+              <li>
+                Applications → Credit Wallet: Runs the private card tracker and
+                public preview.
+              </li>
             </ul>
             <div class="component-notes" aria-live="polite" aria-atomic="false">
               <p class="component-empty" hidden>
@@ -1385,11 +1500,11 @@
                   <div>
                     <h4>In this setup</h4>
                     <p>
-                      Mahjong Tracker, RangeLab, and this landing page run as
-                      Kubernetes workloads. Each app repository owns its
-                      deployment manifests, Service, and Ingress. Mahjong also
-                      uses persistent storage for its SQLite database and daily
-                      backup snapshots.
+                      Mahjong Tracker, RangeLab, Credit Wallet, and this landing
+                      page run as Kubernetes workloads. Each app repository owns
+                      its deployment manifests, Service, and Ingress. Mahjong
+                      and Credit Wallet also use persistent storage for their
+                      SQLite databases and daily backup snapshots.
                     </p>
                   </div>
                   <div>
@@ -1689,9 +1804,9 @@
                     <h4>In this setup</h4>
                     <p>
                       Visitors open an app hostname such as mahjong.uuchen.dev,
-                      poker.uuchen.dev, or landing.uuchen.dev over HTTPS. The
-                      personal website at uuchen.dev is hosted separately and is
-                      not served by this cluster.
+                      poker.uuchen.dev, cards.uuchen.dev, or landing.uuchen.dev
+                      over HTTPS. The personal website at uuchen.dev is hosted
+                      separately and is not served by this cluster.
                     </p>
                   </div>
                   <div>
@@ -1965,6 +2080,69 @@
                       ><a
                         class="text-link"
                         href="https://github.com/ryanyychen-home/poker-gto-trainer"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Open the repository
+                        <span aria-hidden="true">↗</span></a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="component-detail"
+                id="component-wallet"
+                aria-labelledby="title-wallet"
+                data-component="wallet"
+              >
+                <div class="detail-heading">
+                  <div>
+                    <p class="eyebrow">Private card tracker</p>
+                    <h3 id="title-wallet">Credit Wallet</h3>
+                  </div>
+                  <button
+                    type="button"
+                    class="detail-close"
+                    aria-label="Close Credit Wallet explanation"
+                    data-close
+                    hidden
+                  >
+                    Close <span aria-hidden="true">×</span>
+                  </button>
+                </div>
+                <p class="detail-role">
+                  Organize cards. Review statements. Understand spending.
+                </p>
+                <div class="detail-columns">
+                  <div>
+                    <h4>In this setup</h4>
+                    <p>
+                      Credit Wallet tracks credit cards, benefits, statement
+                      transactions, and spending. PDF imports can be reviewed
+                      and edited before saving. Accounts are created by the
+                      administrator; the public, read-only preview uses
+                      fictional data.
+                    </p>
+                  </div>
+                  <div>
+                    <h4>How it connects</h4>
+                    <p>
+                      A Django app served by Gunicorn and WhiteNoise in K3s at
+                      cards.uuchen.dev, behind Cloudflare Tunnel and Traefik.
+                      Each signed-in user has a separate wallet. SQLite records
+                      and daily backup snapshots use persistent Kubernetes
+                      storage.
+                    </p>
+                    <div class="monitoring-links">
+                      <a
+                        class="text-link"
+                        href="https://cards.uuchen.dev/preview/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Preview app <span aria-hidden="true">↗</span></a
+                      ><a
+                        class="text-link"
+                        href="https://github.com/ryanyychen-home/card-wallet"
                         target="_blank"
                         rel="noopener noreferrer"
                         >Open the repository

@@ -34,7 +34,7 @@ Hosted here
 
 ## Small projects. Real uses.
 
-The apps this server was built for. Track a Mahjong night or practice poker strategy with RangeLab.
+The apps this server was built for. Track a Mahjong night, practice poker strategy, or organize a credit card wallet.
 
 ### [Mahjong Tracker](https://mahjong.uuchen.dev)
 
@@ -66,6 +66,21 @@ Practice GTO decisions in different poker spots, learn the strategy behind each 
 
 **[Open app ↗](https://poker.uuchen.dev)** · [Repository ↗](https://github.com/ryanyychen-home/poker-gto-trainer)
 
+### [Credit Wallet](https://cards.uuchen.dev)
+
+**Everyday organization**<br />
+Private credit card tracker
+
+Keep credit cards, benefits, statement transactions, and spending organized in one private wallet. Review statement imports before saving, or explore the read-only public preview with fictional data.
+
+- Card benefits
+- Statement review
+- Spending summaries
+
+[cards.uuchen.dev](https://cards.uuchen.dev)
+
+**[Preview app ↗](https://cards.uuchen.dev/preview/)** · [Repository ↗](https://github.com/ryanyychen-home/card-wallet)
+
 ---
 
 <a id="architecture"></a>
@@ -95,6 +110,7 @@ flowchart LR
   landing["Landing page"]
   mahjong["Mahjong Tracker"]
   poker["RangeLab"]
+  wallet["Credit Wallet"]
   git["Git repositories"]
   actions["GitHub Actions"]
   ghcr["GHCR"]
@@ -112,6 +128,7 @@ flowchart LR
   apps -->|"Runs the landing page"| landing
   apps -->|"Runs Mahjong Tracker"| mahjong
   apps -->|"Runs the poker practice app"| poker
+  apps -->|"Runs the private card tracker and public preview"| wallet
   git -.->|"Triggers builds"| actions
   actions -.->|"Publishes container images"| ghcr
   ghcr -.->|"Supplies referenced container images"| k3s
@@ -201,7 +218,7 @@ The useful things at the end of the stack.
 
 **In this setup**
 
-Mahjong Tracker, RangeLab, and this landing page run as Kubernetes workloads. Each app repository owns its deployment manifests, Service, and Ingress. Mahjong also uses persistent storage for its SQLite database and daily backup snapshots.
+Mahjong Tracker, RangeLab, Credit Wallet, and this landing page run as Kubernetes workloads. Each app repository owns its deployment manifests, Service, and Ingress. Mahjong and Credit Wallet also use persistent storage for their SQLite databases and daily backup snapshots.
 
 **How it connects**
 
@@ -311,7 +328,7 @@ A hostname is the front door.
 
 **In this setup**
 
-Visitors open an app hostname such as mahjong.uuchen.dev, poker.uuchen.dev, or landing.uuchen.dev over HTTPS. The personal website at uuchen.dev is hosted separately and is not served by this cluster.
+Visitors open an app hostname such as mahjong.uuchen.dev, poker.uuchen.dev, cards.uuchen.dev, or landing.uuchen.dev over HTTPS. The personal website at uuchen.dev is hosted separately and is not served by this cluster.
 
 **How it connects**
 
@@ -407,6 +424,23 @@ Study solved heads-up spots with precomputed action frequencies and expected-val
 Runs as a static site in K3s at poker.uuchen.dev. Decisions and hand simulation run in the browser; solved study data is generated offline on my PC, so the VPS serves the app and data without running a poker solver.
 
 [Open app ↗](https://poker.uuchen.dev) · [Open the repository ↗](https://github.com/ryanyychen-home/poker-gto-trainer)
+
+</details>
+
+<details>
+<summary><strong>Credit Wallet</strong> · Private card tracker</summary>
+
+Organize cards. Review statements. Understand spending.
+
+**In this setup**
+
+Credit Wallet tracks credit cards, benefits, statement transactions, and spending. PDF imports can be reviewed and edited before saving. Accounts are created by the administrator; the public, read-only preview uses fictional data.
+
+**How it connects**
+
+A Django app served by Gunicorn and WhiteNoise in K3s at cards.uuchen.dev, behind Cloudflare Tunnel and Traefik. Each signed-in user has a separate wallet. SQLite records and daily backup snapshots use persistent Kubernetes storage.
+
+[Preview app ↗](https://cards.uuchen.dev/preview/) · [Open the repository ↗](https://github.com/ryanyychen-home/card-wallet)
 
 </details>
 

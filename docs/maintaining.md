@@ -62,7 +62,8 @@ the routes themselves; placement cannot resolve every crowded layout.
 
 The collision checks passed for all 16 filter combinations at 1366×650,
 1280×720, 1366×768, and 1100×800: no label/card, label/heading, label/label,
-or unrelated route/label intersections, including the RangeLab hosting branch.
+or unrelated route/label intersections, including the RangeLab and Credit Wallet
+hosting branches.
 
 Prometheus and Grafana form the monitoring branch. Prometheus connects to the
 cluster/exporter, Mahjong, ingress, and tunnel metric targets; Grafana queries
@@ -80,11 +81,11 @@ Opening a node aligns the complete panel with the viewport when necessary;
 reduced-motion mode makes that alignment immediate. The `#architecture` anchor
 points directly to the explorer, with the introductory overview above it.
 
-All 17 explanations were verified with every category selected at 1366×650.
+All 18 explanations were verified with every category selected at 1366×650.
 The largest panel was approximately 622 pixels high, including filters, the
 complete chart, and the open explanation. All 16 filter combinations were checked
 at the four sizes above; the laptop layouts had no horizontal scrolling.
-The two hosted-app cards also fit at 390×844 without page-level overflow.
+The three hosted-app cards also fit at 390×844 without page-level overflow.
 Narrower viewports keep the larger, scrollable map rather than forcing small
 text. Recheck these bounds when adding components or longer explanations.
 
@@ -94,6 +95,13 @@ full hands use simulated opponents. The VPS serves the browser app and study
 data; solver generation runs offline on the owner's PC. Do not imply that all
 full-hand decisions are solved or add an application metrics connection without
 an actual scrape target.
+
+Credit Wallet is served from `cards.uuchen.dev` (repository: `card-wallet`). The
+primary visitor action links to `/preview/`, a public, read-only view with
+fictional data. The title links to the private app's sign-in entry point.
+Public registration is closed. Its Django workload uses persistent SQLite
+storage and daily backup snapshots. Verify a configured Prometheus scrape
+target before drawing any application-specific monitoring connection.
 
 The current runtime diagram reflects production on OVH Cloud and Ubuntu. The
 retired Windows / Hyper-V setup is historical context, not the active host.

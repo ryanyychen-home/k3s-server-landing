@@ -88,13 +88,17 @@ h1 { max-width: 760px; margin-bottom: 24px; font-size: clamp(3.2rem, 6.6vw, 6.25
 .cluster-stats dd { margin: 0; font-family: var(--mono); font-size: 0.73rem; }
 
 .sites { border-top: 1px solid var(--line); padding-top: 66px; }
-.site-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.site-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; }
 .site-card { display: flex; flex-direction: column; gap: 26px; min-width: 0; padding: 32px; border: 1px solid rgba(101, 230, 165, 0.28); border-radius: 18px; background: linear-gradient(135deg, rgba(101, 230, 165, 0.09), var(--panel) 70%); transition: border-color 160ms ease, transform 160ms ease; }
 .site-card:hover { transform: translateY(-3px); border-color: var(--green); }
 .site-card--poker { border-color: rgba(168, 139, 255, 0.28); background: linear-gradient(135deg, rgba(168, 139, 255, 0.09), var(--panel) 70%); }
 .site-card--poker:hover { border-color: var(--violet); }
 .site-card--poker .app-icon { color: var(--violet); border-color: #71608e; background: #211c35; box-shadow: 0 4px 0 #4c405e; }
 .site-card--poker .site-category, .site-card--poker .site-name, .site-card--poker h3 a:hover { color: var(--violet); }
+.site-card--wallet { border-color: rgba(255, 192, 120, 0.28); background: linear-gradient(135deg, rgba(255, 192, 120, 0.09), var(--panel) 70%); }
+.site-card--wallet:hover { border-color: var(--amber); }
+.site-card--wallet .app-icon { color: var(--amber); border-color: #92754b; background: #302718; box-shadow: 0 4px 0 #594731; }
+.site-card--wallet .site-category, .site-card--wallet .site-name, .site-card--wallet h3 a:hover { color: var(--amber); }
 .site-card-top { display: flex; gap: 16px; align-items: center; }
 .app-icon { display: grid; place-items: center; flex-shrink: 0; width: 52px; height: 62px; border: 1px solid #e2eadc; border-radius: 9px; color: #b43b3b; background: #f4f4e9; box-shadow: 0 4px 0 #a8b8a4; font-family: serif; font-size: 2rem; }
 .site-category { color: var(--green); font-size: 0.78rem; }
@@ -106,7 +110,7 @@ h1 { max-width: 760px; margin-bottom: 24px; font-size: clamp(3.2rem, 6.6vw, 6.25
 .site-features li { padding: 4px 9px; border: 1px solid var(--line); border-radius: 6px; color: #c2d0df; font-size: 0.7rem; }
 .site-card-bottom { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.8rem; }
 .site-card-bottom > span:first-child { color: var(--muted); font-family: var(--mono); overflow-wrap: anywhere; }
-.site-card-bottom { align-items: center; }
+.site-card-bottom { align-items: center; margin-top: auto; }
 .site-card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .site-card h3 a:hover { color: var(--green); }
 .text-link { display: inline-block; padding-block: 8px; color: var(--blue); font-size: 0.84rem; }

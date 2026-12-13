@@ -284,6 +284,7 @@
         ['landing', 824, 10],
         ['mahjong', 824, 150],
         ['poker', 824, 290],
+        ['wallet', 824, 430],
         ['prometheus', 424, 320],
         ['grafana', 624, 440],
       ].forEach(([id, x, y]) => update(id, x, y));
