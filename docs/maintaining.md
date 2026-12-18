@@ -5,6 +5,19 @@ The [README](../README.md) mirrors the visitor-facing content in
 tables, and links. Keep both versions in sync when updating the landing page so
 reviewers can read the same information even when the server is offline.
 
+## Case study and portfolio connection
+
+The landing page is the K3s App Platform case study. Lead with context and design
+choices, then architecture, delivery, migration, operations, and hosted workloads.
+Keep the narrative grounded in `k3s-server` source and its Terraform, operations,
+desktop-retirement, and monitoring documentation. Link those sources beside the
+relevant decisions. Do not present historical cutover evidence as current usage.
+
+The portfolio’s Projects card links directly here as “Explore project” in a new
+tab. There is no intermediate portfolio case-study route or return-to-portfolio
+link. Keep the shared pastel surfaces, rounded panels, typography hierarchy, and
+light/system/dark theme controls when updating the design.
+
 ## Interactive architecture
 
 The architecture section is one branching map with shared nodes and directed
@@ -13,6 +26,12 @@ controls node selection, connection highlighting, and expandable component notes
 Markup and explanations live in `site/index.html`; without JavaScript, the full
 map and all notes stay visible. The README includes the same relationships in a
 Mermaid diagram and the same component explanations in collapsible sections.
+
+Routes use dedicated saturated colors rather than the pastel surface tokens:
+blue solid for Hosting, purple dashed for Deployment, orange dash-dot for Web
+traffic, and teal dotted for Monitoring. Match the filter swatches and arrowheads
+to the routes. Both themes need contrast against the map; line patterns also
+separate the categories without relying on color alone.
 
 The Filter diagram controls are native, labeled checkboxes for Hosting,
 Deployment, Web traffic, and Monitoring. All start selected. Any combination is allowed;

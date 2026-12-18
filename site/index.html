@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Explore Yu You Chen’s K3s homelab architecture: Terraform provisioning, Argo CD GitOps, Traefik ingress, Cloudflare Tunnel, and self-hosted apps."
+      content="A case study of Yu You Chen’s K3s app platform: architecture, Terraform bootstrap, Argo CD GitOps, data migration, and operating a single-node VPS."
     />
     <meta name="author" content="Yu You Chen (Ryan Chen)" />
     <meta name="robots" content="index, follow" />
@@ -13,10 +13,10 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="K3s Homelab" />
-    <meta property="og:title" content="K3s Homelab Architecture &amp; GitOps | Yu You Chen" />
+    <meta property="og:title" content="K3s App Platform — Case Study | Yu You Chen" />
     <meta
       property="og:description"
-      content="Explore Yu You Chen’s K3s homelab architecture: Terraform provisioning, Argo CD GitOps, Traefik ingress, Cloudflare Tunnel, and self-hosted apps."
+      content="A case study of Yu You Chen’s K3s app platform: architecture, Terraform bootstrap, Argo CD GitOps, data migration, and operating a single-node VPS."
     />
     <meta property="og:url" content="https://landing.uuchen.dev/" />
     <meta property="og:image" content="https://landing.uuchen.dev/social-card.png" />
@@ -29,14 +29,14 @@
     <meta name="twitter:image:alt" content="K3s Homelab: Architecture and GitOps by Yu You Chen (Ryan Chen). Delivery workflow featuring GitHub Actions, GHCR, Argo CD, and K3s." />
     <meta
       name="twitter:title"
-      content="K3s Homelab Architecture &amp; GitOps | Yu You Chen"
+      content="K3s App Platform — Case Study | Yu You Chen"
     />
     <meta
       name="twitter:description"
-      content="Explore Yu You Chen’s K3s homelab architecture: Terraform provisioning, Argo CD GitOps, Traefik ingress, Cloudflare Tunnel, and self-hosted apps."
+      content="A case study of Yu You Chen’s K3s app platform: architecture, Terraform bootstrap, Argo CD GitOps, data migration, and operating a single-node VPS."
     />
     <meta name="theme-color" content="#f9f8fd" />
-    <title>K3s Homelab Architecture &amp; GitOps | Yu You Chen</title>
+    <title>K3s App Platform — Case Study | Yu You Chen</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script src="/theme.js"></script>
     <link rel="stylesheet" href="/styles.css" />
@@ -72,8 +72,8 @@
             "@type": "WebPage",
             "@id": "https://landing.uuchen.dev/#webpage",
             "url": "https://landing.uuchen.dev/",
-            "name": "K3s Homelab Architecture & GitOps | Yu You Chen",
-            "description": "Explore Yu You Chen’s K3s homelab architecture: Terraform provisioning, Argo CD GitOps, Traefik ingress, Cloudflare Tunnel, and self-hosted apps.",
+            "name": "K3s App Platform — Case Study | Yu You Chen",
+            "description": "A case study of Yu You Chen’s K3s app platform: architecture, Terraform bootstrap, Argo CD GitOps, data migration, and operating a single-node VPS.",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://landing.uuchen.dev/#website"
@@ -146,21 +146,14 @@
         <span>k3s-server</span>
       </a>
       <nav aria-label="Primary navigation">
-        <a href="#sites">Sites</a>
-        <a class="nav-server" href="#architecture">The server</a>
+        <a href="#case-study">Case study</a>
+        <a class="nav-server" href="#architecture">Architecture</a>
         <a
           class="nav-highlight"
           href="https://github.com/ryanyychen-home"
           target="_blank"
           rel="noopener noreferrer"
           >Repositories <span aria-hidden="true">↗</span></a
-        >
-        <a
-          class="nav-highlight"
-          href="https://uuchen.dev"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Personal website <span aria-hidden="true">↗</span></a
         >
       </nav>
       <div class="theme-switcher" role="group" aria-label="Color theme" hidden>
@@ -173,27 +166,18 @@
     <main id="main">
       <section class="hero wrap">
         <div class="hero-copy">
-          <p class="eyebrow">Yu You Chen’s personal server</p>
-          <h1>K3s homelab architecture and GitOps.</h1>
+          <p class="eyebrow">Infrastructure case study / Yu You Chen</p>
+          <h1>K3s App Platform</h1>
           <p class="lede">
-            I’m Yu You Chen (Ryan Chen). This site documents my single-node
-            K3s platform on an OVH Cloud Ubuntu VPS, its architecture, and
-            its GitOps deployment workflow.
+            A personal K3s homelab, from a Hyper-V VM to an Ubuntu VPS on
+            OVH Cloud. I built a shared home for my apps with GitOps deployments,
+            hostname routing, persistent data, and monitoring.
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="#architecture-overview">Explore the architecture <span aria-hidden="true">↓</span></a>
-            <a class="button secondary" href="https://github.com/ryanyychen-home" target="_blank" rel="noopener noreferrer">Browse all homelab repos <span aria-hidden="true">↗</span></a>
+            <a class="button primary" href="#case-study">Read the case study <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="https://github.com/ryanyychen-home/k3s-server" target="_blank" rel="noopener noreferrer">View platform source <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="hero-repo-note">
-            Curious how it’s built? Explore the apps, infrastructure, and
-            deployment configuration in
-            <a
-              href="https://github.com/ryanyychen-home"
-              target="_blank"
-              rel="noopener noreferrer"
-              >ryanyychen-home <span aria-hidden="true">↗</span></a
-            >.
-          </p>
+          <p class="hero-repo-note">Built and operated by Yu You Chen (Ryan Chen) · Ongoing</p>
         </div>
 
         <div class="cluster-card">
@@ -257,193 +241,40 @@
         </div>
       </section>
 
-      <section
-        class="section wrap sites"
-        id="sites"
-        aria-labelledby="sites-title"
-      >
+      <section class="section wrap case-study" id="case-study" aria-labelledby="case-study-title">
         <div class="section-heading">
-          <p class="eyebrow">Hosted here</p>
-          <h2 id="sites-title">Small projects. Real uses.</h2>
-          <p>
-            The apps this server was built for. Track a Mahjong night, practice
-            poker strategy, or organize a credit card wallet.
-          </p>
+          <p class="eyebrow">01 / Context &amp; decisions</p>
+          <h2 id="case-study-title">A shared platform for personal apps.</h2>
+          <p>Running an app means managing its deployment, traffic, data, and failures. This project brings those responsibilities together for applications including Mahjong Tracker, RangeLab, and Card Wallet.</p>
         </div>
-
-        <div class="site-grid">
-          <!-- Add future deployed sites as additional site-card articles in this grid. -->
-          <article
-            class="site-card"
-            aria-labelledby="mahjong-title"
-            aria-describedby="mahjong-description"
-          >
-            <div class="site-card-top">
-              <span class="app-icon" aria-hidden="true">中</span>
-              <span class="site-category">Game night companion</span>
-              <span class="site-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div>
-              <p class="site-name" lang="zh-Hant">Pei了U來 麻將館</p>
-              <h3 id="mahjong-title">
-                <a
-                  href="https://mahjong.uuchen.dev"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Mahjong Tracker</a
-                >
-              </h3>
-              <p id="mahjong-description">
-                Keep game night in order. Record results, compare rankings and
-                trends, and work out who owes whom after a session with friends.
-              </p>
-            </div>
-            <ul class="site-features" aria-label="Mahjong Tracker features">
-              <li>Session history</li>
-              <li>Player rankings</li>
-              <li>Settlements</li>
-            </ul>
-            <div class="site-card-bottom">
-              <span>mahjong.uuchen.dev</span>
-              <div class="site-card-actions">
-                <a
-                  class="button primary"
-                  href="https://mahjong.uuchen.dev"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Open app <span aria-hidden="true">↗</span></a
-                >
-                <a
-                  class="button secondary"
-                  href="https://github.com/ryanyychen-home/mahjong-tracker"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View Mahjong Tracker repository on GitHub"
-                  >Repository <span aria-hidden="true">↗</span></a
-                >
-              </div>
-            </div>
+        <div class="case-grid">
+          <article class="case-card">
+            <p class="eyebrow">Configuration ownership</p>
+            <h3>Bootstrap once. Reconcile from Git.</h3>
+            <p>Terraform installs Argo CD and the <code>apps</code> and <code>cluster</code> root Applications into an existing K3s cluster. Argo CD then manages ongoing configuration, including its own chart upgrades. Terraform ignores later changes to the bootstrap release so the tools do not compete.</p>
+            <p>VM provisioning, K3s installation and upgrades, and host setup remain separate operational tasks.</p>
+            <a class="text-link" href="https://github.com/ryanyychen-home/k3s-server/blob/main/terraform/README.md" target="_blank" rel="noopener noreferrer">Terraform scope <span aria-hidden="true">↗</span></a>
           </article>
-
-          <article
-            class="site-card site-card--poker"
-            aria-labelledby="poker-title"
-            aria-describedby="poker-description"
-          >
-            <div class="site-card-top">
-              <span class="app-icon" aria-hidden="true">♠</span
-              ><span class="site-category">Learn and play</span
-              ><span class="site-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div>
-              <p class="site-name">Poker GTO trainer</p>
-              <h3 id="poker-title">
-                <a
-                  href="https://poker.uuchen.dev"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >RangeLab</a
-                >
-              </h3>
-              <p id="poker-description">
-                Practice GTO decisions in different poker spots, learn the
-                strategy behind each choice, and play for fun. Study solved
-                heads-up spots or play full hands against simulated opponents.
-              </p>
-            </div>
-            <ul class="site-features" aria-label="RangeLab features">
-              <li>GTO study spots</li>
-              <li>Full-hand practice</li>
-              <li>Decision feedback</li>
-            </ul>
-            <div class="site-card-bottom">
-              <span>poker.uuchen.dev</span>
-              <div class="site-card-actions">
-                <a
-                  class="button primary"
-                  href="https://poker.uuchen.dev"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Open app <span aria-hidden="true">↗</span></a
-                ><a
-                  class="button secondary"
-                  href="https://github.com/ryanyychen-home/poker-gto-trainer"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View RangeLab repository on GitHub"
-                  >Repository <span aria-hidden="true">↗</span></a
-                >
-              </div>
-            </div>
+          <article class="case-card">
+            <p class="eyebrow">Application boundaries</p>
+            <h3>Keep workloads with their code.</h3>
+            <p>Each app repository owns its Deployment, Service, Ingress, storage configuration, and image reference. The platform repository registers apps and manages shared components through separate GitOps roots.</p>
+            <p>Argo CD’s automated sync, pruning, and self-healing reconcile that desired state. Required secrets are installed separately from Git.</p>
+            <a class="text-link" href="https://github.com/ryanyychen-home/k3s-server/blob/main/README.md" target="_blank" rel="noopener noreferrer">Repository layout &amp; app registration <span aria-hidden="true">↗</span></a>
           </article>
-          <article
-            class="site-card site-card--wallet"
-            aria-labelledby="wallet-title"
-            aria-describedby="wallet-description"
-          >
-            <div class="site-card-top">
-              <span class="app-icon" aria-hidden="true"
-                ><svg
-                  viewBox="0 0 24 24"
-                  width="32"
-                  height="32"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                >
-                  <rect x="2.5" y="4.5" width="19" height="15" rx="3" />
-                  <path d="M3 9h18M6 15h4" /></svg></span
-              ><span class="site-category">Everyday organization</span
-              ><span class="site-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div>
-              <p class="site-name">Private credit card tracker</p>
-              <h3 id="wallet-title">
-                <a
-                  href="https://cards.uuchen.dev"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Credit Wallet</a
-                >
-              </h3>
-              <p id="wallet-description">
-                Keep credit cards, benefits, statement transactions, and
-                spending organized in one private wallet. Review statement
-                imports before saving, or explore the read-only public preview
-                with fictional data.
-              </p>
-            </div>
-            <ul class="site-features" aria-label="Credit Wallet features">
-              <li>Card benefits</li>
-              <li>Statement review</li>
-              <li>Spending summaries</li>
-            </ul>
-            <div class="site-card-bottom">
-              <span>cards.uuchen.dev</span>
-              <div class="site-card-actions">
-                <a
-                  class="button primary"
-                  href="https://cards.uuchen.dev/preview/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Preview app <span aria-hidden="true">↗</span></a
-                ><a
-                  class="button secondary"
-                  href="https://github.com/ryanyychen-home/card-wallet"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View Credit Wallet repository on GitHub"
-                  >Repository <span aria-hidden="true">↗</span></a
-                >
-              </div>
-            </div>
+          <article class="case-card">
+            <p class="eyebrow">Public traffic</p>
+            <h3>One entry path. Routes per app.</h3>
+            <p>Cloudflare terminates HTTPS and sends traffic through an outbound tunnel to Traefik’s internal ClusterIP Service. Each app’s Ingress matches its hostname and routes to a Kubernetes Service.</p>
+            <p>The wildcard route for <code>*.uuchen.dev</code> means a new app normally needs an Ingress rather than another tunnel. Argo CD and monitoring interfaces require Cloudflare Access.</p>
+            <a class="text-link" href="https://github.com/ryanyychen-home/k3s-server/blob/main/README.md#traffic-and-access" target="_blank" rel="noopener noreferrer">Traffic &amp; access configuration <span aria-hidden="true">↗</span></a>
           </article>
         </div>
       </section>
 
       <section class="section wrap" id="architecture-overview">
         <div class="section-heading">
-          <p class="eyebrow">Behind the sites</p>
+          <p class="eyebrow">02 / Architecture</p>
           <h2>How the K3s platform fits together.</h2>
           <p>
             K3s is a lightweight version of Kubernetes (k8s), the platform that
@@ -1171,7 +1002,7 @@
                   type="button"
                   class="map-node"
                   data-node="terraform"
-                  data-purpose="Sets up the infrastructure and initial deployment tools."
+                  data-purpose="Bootstraps Argo CD inside an existing K3s cluster."
                   data-x="376"
                   data-y="402"
                   style="left: 376px; top: 402px"
@@ -1180,7 +1011,7 @@
                 >
                   <span class="node-symbol" aria-hidden="true">TF</span
                   ><span class="node-name">Terraform</span
-                  ><span class="node-kind">Sets up the infrastructure and initial deployment tools.</span
+                  ><span class="node-kind">Bootstraps Argo CD inside an existing K3s cluster.</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
                   ></button
@@ -1631,7 +1462,7 @@
                     Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
-                <p class="detail-role">Sets up the infrastructure and initial deployment tools.</p>
+                <p class="detail-role">Installs Argo CD and its GitOps roots inside an existing cluster; VM provisioning, K3s installation, and host configuration are managed separately.</p>
                 <div class="detail-links">
                   <a
                       class="text-link"
@@ -1667,10 +1498,10 @@
                 <div class="detail-links">
                   <a
                       class="text-link"
-                      href="https://uuchen.dev"
+                      href="https://github.com/ryanyychen-home/k3s-server#traffic-and-access"
                       target="_blank"
                       rel="noopener noreferrer"
-                      >Visit my personal website
+                      >Traffic &amp; access configuration
                       <span aria-hidden="true">↗</span></a
                     >
                 </div>
@@ -1747,7 +1578,7 @@
               >
                 <div class="detail-heading">
                   <div>
-                    <p class="eyebrow">Project hub</p>
+                    <p class="eyebrow">Project case study</p>
                     <h3 id="title-landing">Landing page</h3>
                   </div>
                   <button
@@ -2021,12 +1852,12 @@
 
       <section class="section wrap" id="delivery">
         <div class="section-heading">
-          <p class="eyebrow">Delivery pipeline</p>
+          <p class="eyebrow">03 / Delivery</p>
           <h2>GitOps deployments with Argo CD.</h2>
           <p>
-            Terraform bootstraps the platform. Argo CD keeps the apps in sync
-            with their configuration in Git, so updates follow a repeatable
-            path.
+            This site follows the same GitOps model it describes. Its publishing
+            workflow records the new image in Git; Argo CD reconciles that
+            manifest. Publishing an image alone does not update the workload.
           </p>
         </div>
 
@@ -2034,9 +1865,9 @@
           <article>
             <span class="flow-number">1</span>
             <div>
-              <h3>Change</h3>
+              <h3>Build &amp; record</h3>
               <p>
-                Application or infrastructure configuration is updated in Git.
+                A code push triggers GitHub Actions to build and publish an nginx image to GHCR, then commit the Git SHA image tag into the deployment manifest.
               </p>
             </div>
           </article>
@@ -2067,6 +1898,230 @@
         >
       </section>
 
+      <section class="section wrap" id="migration" aria-labelledby="migration-title">
+        <div class="section-heading">
+          <p class="eyebrow">04 / Migration &amp; recovery</p>
+          <h2 id="migration-title">Move the platform. Preserve the data.</h2>
+          <p>The move from Windows Hyper-V to OVH Cloud on December 10, 2026 required a controlled cutover for Mahjong Tracker’s SQLite database, alongside the Kubernetes configuration.</p>
+        </div>
+        <ol class="migration-steps">
+          <li><strong>Stop the writer.</strong> The desktop app was stopped before taking the final SQLite backup.</li>
+          <li><strong>Restore and verify.</strong> The VPS database passed its integrity check, and every table’s row count matched the source.</li>
+          <li><strong>Verify the new backup path.</strong> Backup history was copied and a fresh backup Job completed successfully on the VPS.</li>
+        </ol>
+        <div class="case-callout">
+          <h3>Retirement is part of recovery.</h3>
+          <p>The old cluster watched Git paths that now describe production. Its tunnel and reconciliation must be isolated before restarting it. Its old database is a historical snapshot; recovery requires a fresh, verified copy of production data before moving traffic.</p>
+          <a class="text-link" href="https://github.com/ryanyychen-home/k3s-server/blob/main/docs/desktop-retirement.md" target="_blank" rel="noopener noreferrer">Cutover evidence &amp; recovery requirements <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="section wrap" id="operations" aria-labelledby="operations-title">
+        <div class="section-heading">
+          <p class="eyebrow">05 / Operations &amp; tradeoffs</p>
+          <h2 id="operations-title">Useful services. One failure domain.</h2>
+          <p>The result is a shared deployment platform for personal applications with versioned configuration, public hostname routing, and documented operations. The VPS cutover verified database integrity, matching table counts, and a fresh backup run.</p>
+        </div>
+        <div class="case-grid case-grid-two">
+          <article class="case-card">
+            <h3>Persistence needs a recovery plan.</h3>
+            <p>Persistent volumes preserve data across pod replacements. Mahjong’s daily SQLite backup job validates integrity and retains up to 30 snapshots. Those snapshots share the VPS with the app, so they do not protect against loss of the server. The operations guide calls for regular off-server copies.</p>
+            <a class="text-link" href="https://github.com/ryanyychen-home/k3s-server/blob/main/docs/operations.md#data-and-backups" target="_blank" rel="noopener noreferrer">Storage &amp; backup boundaries <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="case-card">
+            <h3>Bound the monitoring footprint.</h3>
+            <p>Prometheus uses explicit scrape targets, resource budgets, and retention of seven days or 4 GB of retained blocks, whichever comes first. Grafana provides VM and application dashboards. Access is protected; alert notifications are not configured.</p>
+            <p>Workloads, local data, backups, and monitoring share one node. This setup does not provide high availability or independent visibility during a complete VPS outage.</p>
+            <a class="text-link" href="https://github.com/ryanyychen-home/k3s-server/blob/main/docs/monitoring.md" target="_blank" rel="noopener noreferrer">Monitoring design &amp; limits <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+        <p class="case-takeaway">The lesson from this platform: getting containers to start is only one part of operating an app. Configuration ownership, verified data migration, and recovery boundaries need just as much attention.</p>
+      </section>
+
+      <section
+        class="section wrap sites"
+        id="sites"
+        aria-labelledby="sites-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">06 / Hosted workloads</p>
+          <h2 id="sites-title">Small projects. Real uses.</h2>
+          <p>
+            The apps this server was built for. Track a Mahjong night, practice
+            poker strategy, or organize a credit card wallet.
+          </p>
+        </div>
+
+        <div class="site-grid">
+          <!-- Add future deployed sites as additional site-card articles in this grid. -->
+          <article
+            class="site-card"
+            aria-labelledby="mahjong-title"
+            aria-describedby="mahjong-description"
+          >
+            <div class="site-card-top">
+              <span class="app-icon" aria-hidden="true">中</span>
+              <span class="site-category">Game night companion</span>
+              <span class="site-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <p class="site-name" lang="zh-Hant">Pei了U來 麻將館</p>
+              <h3 id="mahjong-title">
+                <a
+                  href="https://mahjong.uuchen.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Mahjong Tracker</a
+                >
+              </h3>
+              <p id="mahjong-description">
+                Keep game night in order. Record results, compare rankings and
+                trends, and work out who owes whom after a session with friends.
+              </p>
+            </div>
+            <ul class="site-features" aria-label="Mahjong Tracker features">
+              <li>Session history</li>
+              <li>Player rankings</li>
+              <li>Settlements</li>
+            </ul>
+            <div class="site-card-bottom">
+              <span>mahjong.uuchen.dev</span>
+              <div class="site-card-actions">
+                <a
+                  class="button primary"
+                  href="https://mahjong.uuchen.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Open app <span aria-hidden="true">↗</span></a
+                >
+                <a
+                  class="button secondary"
+                  href="https://github.com/ryanyychen-home/mahjong-tracker"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Mahjong Tracker repository on GitHub"
+                  >Repository <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="site-card site-card--poker"
+            aria-labelledby="poker-title"
+            aria-describedby="poker-description"
+          >
+            <div class="site-card-top">
+              <span class="app-icon" aria-hidden="true">♠</span
+              ><span class="site-category">Learn and play</span
+              ><span class="site-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <p class="site-name">Poker GTO trainer</p>
+              <h3 id="poker-title">
+                <a
+                  href="https://poker.uuchen.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >RangeLab</a
+                >
+              </h3>
+              <p id="poker-description">
+                Practice GTO decisions in different poker spots, learn the
+                strategy behind each choice, and play for fun. Study solved
+                heads-up spots or play full hands against simulated opponents.
+              </p>
+            </div>
+            <ul class="site-features" aria-label="RangeLab features">
+              <li>GTO study spots</li>
+              <li>Full-hand practice</li>
+              <li>Decision feedback</li>
+            </ul>
+            <div class="site-card-bottom">
+              <span>poker.uuchen.dev</span>
+              <div class="site-card-actions">
+                <a
+                  class="button primary"
+                  href="https://poker.uuchen.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Open app <span aria-hidden="true">↗</span></a
+                ><a
+                  class="button secondary"
+                  href="https://github.com/ryanyychen-home/poker-gto-trainer"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View RangeLab repository on GitHub"
+                  >Repository <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </div>
+          </article>
+          <article
+            class="site-card site-card--wallet"
+            aria-labelledby="wallet-title"
+            aria-describedby="wallet-description"
+          >
+            <div class="site-card-top">
+              <span class="app-icon" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 24 24"
+                  width="32"
+                  height="32"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <rect x="2.5" y="4.5" width="19" height="15" rx="3" />
+                  <path d="M3 9h18M6 15h4" /></svg></span
+              ><span class="site-category">Everyday organization</span
+              ><span class="site-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <p class="site-name">Private credit card tracker</p>
+              <h3 id="wallet-title">
+                <a
+                  href="https://cards.uuchen.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Credit Wallet</a
+                >
+              </h3>
+              <p id="wallet-description">
+                Keep credit cards, benefits, statement transactions, and
+                spending organized in one private wallet. Review statement
+                imports before saving, or explore the read-only public preview
+                with fictional data.
+              </p>
+            </div>
+            <ul class="site-features" aria-label="Credit Wallet features">
+              <li>Card benefits</li>
+              <li>Statement review</li>
+              <li>Spending summaries</li>
+            </ul>
+            <div class="site-card-bottom">
+              <span>cards.uuchen.dev</span>
+              <div class="site-card-actions">
+                <a
+                  class="button primary"
+                  href="https://cards.uuchen.dev/preview/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Preview app <span aria-hidden="true">↗</span></a
+                ><a
+                  class="button secondary"
+                  href="https://github.com/ryanyychen-home/card-wallet"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Credit Wallet repository on GitHub"
+                  >Repository <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section class="section wrap toolkit">
         <div class="section-heading compact">
           <p class="eyebrow">Toolkit</p>
@@ -2079,16 +2134,7 @@
           <span>Prometheus</span><span>Grafana</span>
         </div>
         <div class="repo-note">
-          <p>
-            Built by Yu You Chen (Ryan Chen). See my portfolio at
-            <a
-              class="text-link"
-              href="https://uuchen.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              >uuchen.dev <span aria-hidden="true">↗</span></a
-            >.
-          </p>
+          <p>Built and operated by Yu You Chen (Ryan Chen).</p>
           <p>
             All the repositories behind this homelab, from infrastructure to
             apps, live in the <strong>ryanyychen-home</strong> GitHub
@@ -2109,9 +2155,6 @@
     <footer class="wrap">
       <p>Built and hosted by Yu You Chen (Ryan Chen). A little lab, open to the web.</p>
       <div class="footer-links">
-        <a href="https://uuchen.dev" target="_blank" rel="noopener noreferrer"
-          >uuchen.dev <span aria-hidden="true">↗</span></a
-        >
         <a
           href="https://github.com/ryanyychen-home"
           target="_blank"

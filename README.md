@@ -1,16 +1,16 @@
 # K3s Homelab
 
-**k3s-server** · [Sites](#sites) · [The server](#architecture) · [Repositories ↗](https://github.com/ryanyychen-home) · [Personal website ↗](https://uuchen.dev)
+**k3s-server** · [Case study](#case-study) · [Architecture](#architecture) · [Repositories ↗](https://github.com/ryanyychen-home)
 
-Yu You Chen’s personal server
+Infrastructure case study / Yu You Chen
 
-# K3s homelab architecture and GitOps.
+# K3s App Platform
 
-I’m Yu You Chen (Ryan Chen). This site documents my single-node K3s platform on an OVH Cloud Ubuntu VPS, its architecture, and its GitOps deployment workflow.
+A personal K3s homelab, from a Hyper-V VM to an Ubuntu VPS on OVH Cloud. I built a shared home for my apps with GitOps deployments, hostname routing, persistent data, and monitoring.
 
-**[Browse all homelab repos ↗](https://github.com/ryanyychen-home)** · [Explore the architecture ↓](#architecture)
+**[Read the case study ↓](#case-study)** · [View platform source ↗](https://github.com/ryanyychen-home/k3s-server)
 
-Curious how it’s built? Explore the apps, infrastructure, and deployment configuration in [ryanyychen-home ↗](https://github.com/ryanyychen-home).
+Built and operated by Yu You Chen (Ryan Chen) · Ongoing
 
 > built at home / shared on the web
 >
@@ -28,64 +28,49 @@ Curious how it’s built? Explore the apps, infrastructure, and deployment confi
 
 ---
 
-<a id="sites"></a>
+<a id="case-study"></a>
 
-Hosted here
+01 / Context & decisions
 
-## Small projects. Real uses.
+## A shared platform for personal apps.
 
-The apps this server was built for. Track a Mahjong night, practice poker strategy, or organize a credit card wallet.
+Running an app means managing its deployment, traffic, data, and failures. This project brings those responsibilities together for applications including Mahjong Tracker, RangeLab, and Card Wallet.
 
-### [Mahjong Tracker](https://mahjong.uuchen.dev)
+Configuration ownership
 
-**Game night companion**<br />
-Pei了U來 麻將館
+### Bootstrap once. Reconcile from Git.
 
-Keep game night in order. Record results, compare rankings and trends, and work out who owes whom after a session with friends.
+Terraform installs Argo CD and the `apps` and `cluster` root Applications into an existing K3s cluster. Argo CD then manages ongoing configuration, including its own chart upgrades. Terraform ignores later changes to the bootstrap release so the tools do not compete.
 
-- Session history
-- Player rankings
-- Settlements
+VM provisioning, K3s installation and upgrades, and host setup remain separate operational tasks.
 
-[mahjong.uuchen.dev](https://mahjong.uuchen.dev)
+[Terraform scope ↗](https://github.com/ryanyychen-home/k3s-server/blob/main/terraform/README.md)
 
-**[Open app ↗](https://mahjong.uuchen.dev)** · [Repository ↗](https://github.com/ryanyychen-home/mahjong-tracker)
+Application boundaries
 
-### [RangeLab](https://poker.uuchen.dev)
+### Keep workloads with their code.
 
-**Learn and play**<br />
-Poker GTO trainer
+Each app repository owns its Deployment, Service, Ingress, storage configuration, and image reference. The platform repository registers apps and manages shared components through separate GitOps roots.
 
-Practice GTO decisions in different poker spots, learn the strategy behind each choice, and play for fun. Study solved heads-up spots or play full hands against simulated opponents.
+Argo CD’s automated sync, pruning, and self-healing reconcile that desired state. Required secrets are installed separately from Git.
 
-- GTO study spots
-- Full-hand practice
-- Decision feedback
+[Repository layout & app registration ↗](https://github.com/ryanyychen-home/k3s-server/blob/main/README.md)
 
-[poker.uuchen.dev](https://poker.uuchen.dev)
+Public traffic
 
-**[Open app ↗](https://poker.uuchen.dev)** · [Repository ↗](https://github.com/ryanyychen-home/poker-gto-trainer)
+### One entry path. Routes per app.
 
-### [Credit Wallet](https://cards.uuchen.dev)
+Cloudflare terminates HTTPS and sends traffic through an outbound tunnel to Traefik’s internal ClusterIP Service. Each app’s Ingress matches its hostname and routes to a Kubernetes Service.
 
-**Everyday organization**<br />
-Private credit card tracker
+The wildcard route for `*.uuchen.dev` means a new app normally needs an Ingress rather than another tunnel. Argo CD and monitoring interfaces require Cloudflare Access.
 
-Keep credit cards, benefits, statement transactions, and spending organized in one private wallet. Review statement imports before saving, or explore the read-only public preview with fictional data.
-
-- Card benefits
-- Statement review
-- Spending summaries
-
-[cards.uuchen.dev](https://cards.uuchen.dev)
-
-**[Preview app ↗](https://cards.uuchen.dev/preview/)** · [Repository ↗](https://github.com/ryanyychen-home/card-wallet)
+[Traffic & access configuration ↗](https://github.com/ryanyychen-home/k3s-server/blob/main/README.md#traffic-and-access)
 
 ---
 
 <a id="architecture"></a>
 
-Behind the sites
+02 / Architecture
 
 ## How the K3s platform fits together.
 
@@ -148,7 +133,7 @@ flowchart LR
   cloudflare -->|"Tunnel metrics"| prometheus
 ```
 
-Hosting, deployment, web traffic, and monitoring are distinct connections in the live diagram. Crossings are separate connections; components are the junctions. Monitoring arrows show returned metrics and query results. Prometheus initiates scrapes; Grafana initiates queries.
+Hosting, deployment, web traffic, and monitoring use distinct saturated colors in the live diagram: blue solid, purple dashed, orange dash-dot, and teal dotted. The filter legend repeats those colors and patterns in both themes. Crossings are separate connections; components are the junctions. Monitoring arrows show returned metrics and query results. Prometheus initiates scrapes; Grafana initiates queries.
 
 GitHub Actions commits image references back to Git. Argo CD applies those manifests before K3s starts the new image. The apex uuchen.dev is hosted separately.
 
@@ -310,7 +295,7 @@ Establish the starting point.
 
 **In this setup**
 
-The existing production Terraform configuration manages the Argo CD bootstrap inside the cluster. A separate first-install workflow can connect to a clean VM over SSH, install K3s, and bootstrap Argo CD. It does not provision the VPS through a cloud-provider API.
+Terraform installs Argo CD and its GitOps roots inside an existing K3s cluster. VM provisioning, K3s installation and upgrades, and host configuration remain separate operational tasks.
 
 **How it connects**
 
@@ -334,7 +319,7 @@ Visitors open an app hostname such as mahjong.uuchen.dev, poker.uuchen.dev, card
 
 Connects to Cloudflare over HTTPS. The requested hostname is preserved so Traefik can choose the right app.
 
-[Visit my personal website ↗](https://uuchen.dev)
+[Traffic & access configuration ↗](https://github.com/ryanyychen-home/k3s-server#traffic-and-access)
 
 </details>
 
@@ -377,7 +362,7 @@ Receives requests from Cloudflare Tunnel, then routes them through Services to a
 </details>
 
 <details>
-<summary><strong>Landing page</strong> · Project hub</summary>
+<summary><strong>Landing page</strong> · Project case study</summary>
 
 The map of the projects and the platform.
 
@@ -493,17 +478,118 @@ Argo CD provisions Grafana and its dashboards. Browser access is protected by Cl
 
 <a id="delivery"></a>
 
-Delivery pipeline
+03 / Delivery
 
 ## GitOps deployments with Argo CD.
 
-Terraform bootstraps the platform. Argo CD keeps the apps in sync with their configuration in Git, so updates follow a repeatable path.
+This site follows the same GitOps model it describes. Its publishing workflow records the new image in Git; Argo CD reconciles that manifest. Publishing an image alone does not update the workload.
 
-| 1 · Change | 2 · Reconcile | 3 · Serve |
+| 1 · Build & record | 2 · Reconcile | 3 · Serve |
 | --- | --- | --- |
-| Application or infrastructure configuration is updated in Git. | Argo CD detects drift and applies the declared manifests. | K3s schedules the workload and Traefik routes the request. |
+| A code push triggers GitHub Actions to build and publish an nginx image to GHCR, then commit the Git SHA image tag into the deployment manifest. | Argo CD detects drift and applies the declared manifests. | K3s schedules the workload and Traefik routes the request. |
 
 [Explore the server configuration on GitHub ↗](https://github.com/ryanyychen-home/k3s-server)
+
+---
+
+<a id="migration"></a>
+
+04 / Migration & recovery
+
+## Move the platform. Preserve the data.
+
+The move from Windows Hyper-V to OVH Cloud on December 10, 2026 required a controlled cutover for Mahjong Tracker’s SQLite database, alongside the Kubernetes configuration.
+
+- **Stop the writer.** The desktop app was stopped before taking the final SQLite backup.
+- **Restore and verify.** The VPS database passed its integrity check, and every table’s row count matched the source.
+- **Verify the new backup path.** Backup history was copied and a fresh backup Job completed successfully on the VPS.
+
+### Retirement is part of recovery.
+
+The old cluster watched Git paths that now describe production. Its tunnel and reconciliation must be isolated before restarting it. Its old database is a historical snapshot; recovery requires a fresh, verified copy of production data before moving traffic.
+
+[Cutover evidence & recovery requirements ↗](https://github.com/ryanyychen-home/k3s-server/blob/main/docs/desktop-retirement.md)
+
+---
+
+<a id="operations"></a>
+
+05 / Operations & tradeoffs
+
+## Useful services. One failure domain.
+
+The result is a shared deployment platform for personal applications with versioned configuration, public hostname routing, and documented operations. The VPS cutover verified database integrity, matching table counts, and a fresh backup run.
+
+### Persistence needs a recovery plan.
+
+Persistent volumes preserve data across pod replacements. Mahjong’s daily SQLite backup job validates integrity and retains up to 30 snapshots. Those snapshots share the VPS with the app, so they do not protect against loss of the server. The operations guide calls for regular off-server copies.
+
+[Storage & backup boundaries ↗](https://github.com/ryanyychen-home/k3s-server/blob/main/docs/operations.md#data-and-backups)
+
+### Bound the monitoring footprint.
+
+Prometheus uses explicit scrape targets, resource budgets, and retention of seven days or 4 GB of retained blocks, whichever comes first. Grafana provides VM and application dashboards. Access is protected; alert notifications are not configured.
+
+Workloads, local data, backups, and monitoring share one node. This setup does not provide high availability or independent visibility during a complete VPS outage.
+
+[Monitoring design & limits ↗](https://github.com/ryanyychen-home/k3s-server/blob/main/docs/monitoring.md)
+
+The lesson from this platform: getting containers to start is only one part of operating an app. Configuration ownership, verified data migration, and recovery boundaries need just as much attention.
+
+---
+
+<a id="sites"></a>
+
+06 / Hosted workloads
+
+## Small projects. Real uses.
+
+The apps this server was built for. Track a Mahjong night, practice poker strategy, or organize a credit card wallet.
+
+### [Mahjong Tracker](https://mahjong.uuchen.dev)
+
+**Game night companion**<br />
+Pei了U來 麻將館
+
+Keep game night in order. Record results, compare rankings and trends, and work out who owes whom after a session with friends.
+
+- Session history
+- Player rankings
+- Settlements
+
+[mahjong.uuchen.dev](https://mahjong.uuchen.dev)
+
+**[Open app ↗](https://mahjong.uuchen.dev)** · [Repository ↗](https://github.com/ryanyychen-home/mahjong-tracker)
+
+### [RangeLab](https://poker.uuchen.dev)
+
+**Learn and play**<br />
+Poker GTO trainer
+
+Practice GTO decisions in different poker spots, learn the strategy behind each choice, and play for fun. Study solved heads-up spots or play full hands against simulated opponents.
+
+- GTO study spots
+- Full-hand practice
+- Decision feedback
+
+[poker.uuchen.dev](https://poker.uuchen.dev)
+
+**[Open app ↗](https://poker.uuchen.dev)** · [Repository ↗](https://github.com/ryanyychen-home/poker-gto-trainer)
+
+### [Credit Wallet](https://cards.uuchen.dev)
+
+**Everyday organization**<br />
+Private credit card tracker
+
+Keep credit cards, benefits, statement transactions, and spending organized in one private wallet. Review statement imports before saving, or explore the read-only public preview with fictional data.
+
+- Card benefits
+- Statement review
+- Spending summaries
+
+[cards.uuchen.dev](https://cards.uuchen.dev)
+
+**[Preview app ↗](https://cards.uuchen.dev/preview/)** · [Repository ↗](https://github.com/ryanyychen-home/card-wallet)
 
 ---
 
@@ -513,7 +599,7 @@ Toolkit
 
 `OVH Cloud` · `Ubuntu Server` · `K3s` · `Kubernetes` · `Traefik` · `Terraform` · `Argo CD` · `Cloudflare Tunnel` · `Prometheus` · `Grafana`
 
-Built by Yu You Chen (Ryan Chen). See my portfolio at [uuchen.dev ↗](https://uuchen.dev).
+Built and operated by Yu You Chen (Ryan Chen).
 
 All the repositories behind this homelab, from infrastructure to apps, live in the **ryanyychen-home** GitHub organization.
 
@@ -523,7 +609,7 @@ All the repositories behind this homelab, from infrastructure to apps, live in t
 
 Built and hosted by Yu You Chen (Ryan Chen). A little lab, open to the web.
 
-[uuchen.dev ↗](https://uuchen.dev) · [ryanyychen-home ↗](https://github.com/ryanyychen-home)
+[ryanyychen-home ↗](https://github.com/ryanyychen-home)
 
 ---
 
