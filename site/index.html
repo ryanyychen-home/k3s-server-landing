@@ -32,9 +32,10 @@
       name="twitter:description"
       content="Explore Ryan Chen's (Yu You Chen / UU) K3s and Kubernetes (k8s) homelab: self-hosted apps, Mahjong Tracker, RangeLab poker practice, Credit Wallet, infrastructure, and GitOps at landing.uuchen.dev."
     />
-    <meta name="theme-color" content="#08111f" />
+    <meta name="theme-color" content="#f9f8fd" />
     <title>K3s Homelab | Ryan Chen (Yu You Chen)</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/theme.js"></script>
     <link rel="stylesheet" href="/styles.css" />
     <script src="/freshness.js" defer></script>
     <script src="/architecture.js" defer></script>
@@ -179,6 +180,11 @@
           >Personal website <span aria-hidden="true">↗</span></a
         >
       </nav>
+      <div class="theme-switcher" role="group" aria-label="Color theme" hidden>
+        <button type="button" data-theme-choice="light" aria-label="Light theme" title="Light theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+        <button type="button" data-theme-choice="system" aria-label="System theme" title="System theme" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button>
+        <button type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13a9 9 0 0 1-9.9-9.9A9 9 0 1 0 20.9 13Z"/></svg></button>
+      </div>
     </header>
 
     <main id="main">
@@ -192,16 +198,8 @@
             infrastructure that keeps them running.
           </p>
           <div class="hero-actions">
-            <a
-              class="button primary"
-              href="https://github.com/ryanyychen-home"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Browse all homelab repos <span aria-hidden="true">↗</span></a
-            >
-            <a class="button secondary" href="#sites"
-              >Explore the sites <span aria-hidden="true">↓</span></a
-            >
+            <a class="button primary" href="#sites">Explore the sites <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="https://github.com/ryanyychen-home" target="_blank" rel="noopener noreferrer">Browse all homelab repos <span aria-hidden="true">↗</span></a>
           </div>
           <p class="hero-repo-note">
             Curious how it’s built? Explore the apps, infrastructure, and
@@ -480,24 +478,8 @@
             id="architecture"
             data-architecture
           >
-            <div class="explorer-header">
-              <div>
-                <p class="eyebrow">The system, connected</p>
-                <p>
-                  Explore the branches. Open a component. See how it connects.
-                </p>
-              </div>
-              <span class="explorer-hint"
-                >Click a node for details below
-                <span aria-hidden="true">↘</span></span
-              >
-            </div>
-            <fieldset class="tree-filters" aria-describedby="filter-help">
-              <legend>Filter diagram</legend>
-              <p id="filter-help">
-                Select one or more categories to show their components and
-                connections. Combine filters to see how they work together.
-              </p>
+            <fieldset class="tree-filters">
+              <legend>Explore the architecture</legend>
               <div class="category-options">
                 <label
                   class="category-filter is-selected"
@@ -552,15 +534,15 @@
                 18 components · 25 connections shown
               </p>
             </fieldset>
-            <p class="map-mobile-hint">
-              Scroll horizontally to explore the whole map
-              <span aria-hidden="true">↔</span>
-            </p>
+            <div class="mobile-architecture" hidden>
+              <div class="mobile-paths" role="group" aria-label="Architecture path"></div>
+              <div class="mobile-components"></div>
+            </div>
             <div
               class="map-scroll tree-scroll"
               tabindex="0"
               role="region"
-              aria-label="Branching architecture diagram. Select a node to highlight its connections and open its explanation."
+              aria-label="Architecture diagram"
             >
               <div class="tree-graph">
                 <p class="tree-empty" hidden>
@@ -631,6 +613,8 @@
                     data-from="ovh"
                     data-to="ubuntu"
                     data-connection="hosting"
+                    data-outgoing="Hosts"
+                    data-incoming="Hosted by"
                   >
                     <path d="M168 94H200" marker-end="url(#arrow-hosting)" />
                   </g>
@@ -639,6 +623,8 @@
                     data-from="ubuntu"
                     data-to="k3s"
                     data-connection="hosting"
+                    data-outgoing="Runs"
+                    data-incoming="Runs on"
                   >
                     <path d="M344 94H376" marker-end="url(#arrow-hosting)" />
                   </g>
@@ -647,6 +633,8 @@
                     data-from="k3s"
                     data-to="apps"
                     data-connection="hosting"
+                    data-outgoing="Runs"
+                    data-incoming="Runs on"
                   >
                     <path
                       d="M520 70H790Q800 70 800 80V120"
@@ -664,6 +652,8 @@
                     data-from="k3s"
                     data-to="traefik"
                     data-connection="hosting"
+                    data-outgoing="Runs"
+                    data-incoming="Runs on"
                   >
                     <path
                       d="M520 94H524Q532 94 532 102V590Q532 598 540 598H552"
@@ -681,6 +671,8 @@
                     data-from="apps"
                     data-to="landing"
                     data-connection="hosting"
+                    data-outgoing="Runs"
+                    data-incoming="Runs on"
                   >
                     <path
                       d="M872 178H878Q888 178 888 168V104Q888 94 898 94H904"
@@ -692,6 +684,8 @@
                     data-from="apps"
                     data-to="mahjong"
                     data-connection="hosting"
+                    data-outgoing="Runs"
+                    data-incoming="Runs on"
                   >
                     <path
                       d="M872 178H878Q888 178 888 188V252Q888 262 898 262H904"
@@ -703,6 +697,8 @@
                     data-from="git"
                     data-to="actions"
                     data-connection="delivery"
+                    data-outgoing="Triggers"
+                    data-incoming="Triggered by"
                   >
                     <path d="M168 292H200" marker-end="url(#arrow-delivery)" />
                   </g>
@@ -711,6 +707,8 @@
                     data-from="actions"
                     data-to="ghcr"
                     data-connection="delivery"
+                    data-outgoing="Publishes to"
+                    data-incoming="Receives images from"
                   >
                     <path d="M344 292H376" marker-end="url(#arrow-delivery)" />
                   </g>
@@ -719,6 +717,8 @@
                     data-from="ghcr"
                     data-to="k3s"
                     data-connection="delivery"
+                    data-outgoing="Supplies images to"
+                    data-incoming="Pulls images from"
                   >
                     <path d="M448 234V152" marker-end="url(#arrow-delivery)" />
                     <g class="edge-label" transform="translate(421 194)">
@@ -739,6 +739,8 @@
                     data-from="actions"
                     data-to="git"
                     data-connection="delivery"
+                    data-outgoing="Updates"
+                    data-incoming="Updated by"
                   >
                     <path
                       d="M272 234V210Q272 200 262 200H106Q96 200 96 210V234"
@@ -756,6 +758,8 @@
                     data-from="git"
                     data-to="argocd"
                     data-connection="delivery"
+                    data-outgoing="Configures"
+                    data-incoming="Reads from"
                   >
                     <path
                       d="M96 350V364Q96 374 106 374H614Q624 374 624 364V350"
@@ -773,6 +777,8 @@
                     data-from="terraform"
                     data-to="argocd"
                     data-connection="delivery"
+                    data-outgoing="Sets up"
+                    data-incoming="Set up by"
                   >
                     <path
                       d="M520 460H558Q568 460 568 450V350"
@@ -790,6 +796,8 @@
                     data-from="argocd"
                     data-to="k3s"
                     data-connection="delivery"
+                    data-outgoing="Configures"
+                    data-incoming="Configured by"
                   >
                     <path
                       d="M624 234V204Q624 194 614 194H504Q496 194 496 184V152"
@@ -807,6 +815,8 @@
                     data-from="visitors"
                     data-to="cloudflare"
                     data-connection="traffic"
+                    data-outgoing="Connects through"
+                    data-incoming="Receives requests from"
                   >
                     <path d="M168 598H200" marker-end="url(#arrow-traffic)" />
                   </g>
@@ -815,6 +825,8 @@
                     data-from="cloudflare"
                     data-to="traefik"
                     data-connection="traffic"
+                    data-outgoing="Forwards to"
+                    data-incoming="Receives requests from"
                   >
                     <path d="M344 598H552" marker-end="url(#arrow-traffic)" />
                     <g class="edge-label" transform="translate(448 584)">
@@ -829,6 +841,8 @@
                     data-from="traefik"
                     data-to="apps"
                     data-connection="traffic"
+                    data-outgoing="Routes to"
+                    data-incoming="Receives requests from"
                   >
                     <path
                       d="M680 540V430Q680 420 690 420Q700 420 700 410V188Q700 178 710 178H728"
@@ -846,6 +860,8 @@
                     data-from="k3s"
                     data-to="prometheus"
                     data-connection="hosting"
+                    data-outgoing="Runs"
+                    data-incoming="Runs on"
                   >
                     <path
                       d="M520 94H700Q710 94 710 104V420Q710 430 720 430H728"
@@ -857,6 +873,8 @@
                     data-from="k3s"
                     data-to="grafana"
                     data-connection="hosting"
+                    data-outgoing="Runs"
+                    data-incoming="Runs on"
                   >
                     <path
                       d="M496 36V30Q496 20 506 20H1054Q1064 20 1064 30V420Q1064 430 1054 430H1048"
@@ -868,6 +886,8 @@
                     data-from="k3s"
                     data-to="prometheus"
                     data-connection="monitoring"
+                    data-outgoing="Monitored by"
+                    data-incoming="Monitors"
                   >
                     <path
                       d="M520 118H710Q720 118 720 128V340Q720 350 730 350H754Q764 350 764 360V372"
@@ -891,6 +911,8 @@
                     data-from="mahjong"
                     data-to="prometheus"
                     data-connection="monitoring"
+                    data-outgoing="Monitored by"
+                    data-incoming="Monitors"
                   >
                     <path
                       d="M976 320V336Q976 346 966 346H850Q840 346 840 356V372"
@@ -908,6 +930,8 @@
                     data-from="prometheus"
                     data-to="grafana"
                     data-connection="monitoring"
+                    data-outgoing="Queried by"
+                    data-incoming="Queries"
                   >
                     <path
                       d="M840 488V520Q840 530 850 530H966Q976 530 976 520V488"
@@ -925,6 +949,8 @@
                     data-from="traefik"
                     data-to="prometheus"
                     data-connection="monitoring"
+                    data-outgoing="Monitored by"
+                    data-incoming="Monitors"
                   >
                     <path
                       d="M624 540V524Q624 514 634 514H790Q800 514 800 504V488"
@@ -948,6 +974,8 @@
                     data-from="cloudflare"
                     data-to="prometheus"
                     data-connection="monitoring"
+                    data-outgoing="Monitored by"
+                    data-incoming="Monitors"
                   >
                     <path
                       d="M272 656V696Q272 706 282 706H870Q880 706 880 696V470Q880 460 872 460"
@@ -965,6 +993,8 @@
                     data-from="apps"
                     data-to="poker"
                     data-connection="hosting"
+                    data-outgoing="Runs"
+                    data-incoming="Runs on"
                   >
                     <path
                       d="M872 178H878Q888 178 888 188V618Q888 628 898 628H904"
@@ -976,6 +1006,8 @@
                     data-from="apps"
                     data-to="wallet"
                     data-connection="hosting"
+                    data-outgoing="Runs"
+                    data-incoming="Runs on"
                   >
                     <path
                       d="M872 178H878Q888 178 888 188V618Q888 628 878 628H872"
@@ -986,6 +1018,7 @@
                   type="button"
                   class="map-node"
                   data-node="ovh"
+                  data-purpose="Provides compute and storage for the server."
                   data-x="24"
                   data-y="36"
                   style="left: 24px; top: 36px"
@@ -994,7 +1027,7 @@
                 >
                   <span class="node-symbol" aria-hidden="true">VM</span
                   ><span class="node-name">OVH Cloud</span
-                  ><span class="node-kind">Virtual server</span
+                  ><span class="node-kind">Provides compute and storage for the server.</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
                   ></button
@@ -1002,6 +1035,7 @@
                   type="button"
                   class="map-node"
                   data-node="ubuntu"
+                  data-purpose="Runs the operating system and services behind the apps."
                   data-x="200"
                   data-y="36"
                   style="left: 200px; top: 36px"
@@ -1010,7 +1044,7 @@
                 >
                   <span class="node-symbol" aria-hidden="true">OS</span
                   ><span class="node-name">Ubuntu Server</span
-                  ><span class="node-kind">Operating system</span
+                  ><span class="node-kind">Runs the operating system and services behind the apps.</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
                   ></button
@@ -1018,6 +1052,7 @@
                   type="button"
                   class="map-node"
                   data-node="k3s"
+                  data-purpose="Runs and manages the app containers on one server."
                   data-x="376"
                   data-y="36"
                   style="left: 376px; top: 36px"
@@ -1026,7 +1061,7 @@
                 >
                   <span class="node-symbol" aria-hidden="true">K3s</span
                   ><span class="node-name">K3s</span
-                  ><span class="node-kind">Kubernetes runtime</span
+                  ><span class="node-kind">Runs and manages the app containers on one server.</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
                   ></button
@@ -1034,6 +1069,7 @@
                   type="button"
                   class="map-node"
                   data-node="apps"
+                  data-purpose="Provides the tools you can use on this server."
                   data-x="728"
                   data-y="120"
                   style="left: 728px; top: 120px"
@@ -1042,7 +1078,7 @@
                 >
                   <span class="node-symbol" aria-hidden="true">APP</span
                   ><span class="node-name">Applications</span
-                  ><span class="node-kind">Hosted workloads</span
+                  ><span class="node-kind">Provides the tools you can use on this server.</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
                   ></button
@@ -1050,6 +1086,7 @@
                   type="button"
                   class="map-node"
                   data-node="landing"
+                  data-purpose="Helps visitors discover the apps and explore the platform."
                   data-x="904"
                   data-y="36"
                   style="left: 904px; top: 36px"
@@ -1058,7 +1095,7 @@
                 >
                   <span class="node-symbol" aria-hidden="true">WEB</span
                   ><span class="node-name">Landing page</span
-                  ><span class="node-kind">Project hub</span
+                  ><span class="node-kind">Helps visitors discover the apps and explore the platform.</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
                   ></button
@@ -1066,6 +1103,7 @@
                   type="button"
                   class="map-node"
                   data-node="mahjong"
+                  data-purpose="Tracks mahjong results, rankings, and payments between friends."
                   data-x="904"
                   data-y="204"
                   style="left: 904px; top: 204px"
@@ -1074,7 +1112,7 @@
                 >
                   <span class="node-symbol" aria-hidden="true">中</span
                   ><span class="node-name">Mahjong Tracker</span
-                  ><span class="node-kind">Game night companion</span
+                  ><span class="node-kind">Tracks mahjong results, rankings, and payments between friends.</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
                   ></button
@@ -1082,6 +1120,7 @@
                   type="button"
                   class="map-node"
                   data-node="git"
+                  data-purpose="Stores the code and configuration for repeatable deployments."
                   data-x="24"
                   data-y="234"
                   style="left: 24px; top: 234px"
@@ -1090,7 +1129,7 @@
                 >
                   <span class="node-symbol" aria-hidden="true">GIT</span
                   ><span class="node-name">Git repositories</span
-                  ><span class="node-kind">Desired state</span
+                  ><span class="node-kind">Stores the code and configuration for repeatable deployments.</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
                   ></button
@@ -1098,6 +1137,7 @@
                   type="button"
                   class="map-node"
                   data-node="actions"
+                  data-purpose="Builds and publishes a container image when code changes."
                   data-x="200"
                   data-y="234"
                   style="left: 200px; top: 234px"
@@ -1106,7 +1146,7 @@
                 >
                   <span class="node-symbol" aria-hidden="true">CI</span
                   ><span class="node-name">GitHub Actions</span
-                  ><span class="node-kind">Build and release</span
+                  ><span class="node-kind">Builds and publishes a container image when code changes.</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
                   ></button
@@ -1114,6 +1154,7 @@
                   type="button"
                   class="map-node"
                   data-node="ghcr"
+                  data-purpose="Stores built container images for deployment."
                   data-x="376"
                   data-y="234"
                   style="left: 376px; top: 234px"
@@ -1122,7 +1163,7 @@
                 >
                   <span class="node-symbol" aria-hidden="true">IMG</span
                   ><span class="node-name">GHCR</span
-                  ><span class="node-kind">Container registry</span
+                  ><span class="node-kind">Stores built container images for deployment.</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
                   ></button
@@ -1130,6 +1171,7 @@
                   type="button"
                   class="map-node"
                   data-node="argocd"
+                  data-purpose="Keeps deployed apps in sync with Git."
                   data-x="552"
                   data-y="234"
                   style="left: 552px; top: 234px"
@@ -1138,7 +1180,7 @@
                 >
                   <span class="node-symbol" aria-hidden="true">CD</span
                   ><span class="node-name">Argo CD</span
-                  ><span class="node-kind">GitOps reconciler</span
+                  ><span class="node-kind">Keeps deployed apps in sync with Git.</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
                   ></button
@@ -1146,6 +1188,7 @@
                   type="button"
                   class="map-node"
                   data-node="terraform"
+                  data-purpose="Sets up the infrastructure and initial deployment tools."
                   data-x="376"
                   data-y="402"
                   style="left: 376px; top: 402px"
@@ -1154,7 +1197,7 @@
                 >
                   <span class="node-symbol" aria-hidden="true">TF</span
                   ><span class="node-name">Terraform</span
-                  ><span class="node-kind">Platform bootstrap</span
+                  ><span class="node-kind">Sets up the infrastructure and initial deployment tools.</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
                   ></button
@@ -1162,6 +1205,7 @@
                   type="button"
                   class="map-node"
                   data-node="visitors"
+                  data-purpose="Opens the hosted apps over HTTPS."
                   data-x="24"
                   data-y="540"
                   style="left: 24px; top: 540px"
@@ -1170,7 +1214,7 @@
                 >
                   <span class="node-symbol" aria-hidden="true">YOU</span
                   ><span class="node-name">Your browser</span
-                  ><span class="node-kind">Public internet</span
+                  ><span class="node-kind">Opens the hosted apps over HTTPS.</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
                   ></button
@@ -1178,6 +1222,7 @@
                   type="button"
                   class="map-node"
                   data-node="cloudflare"
+                  data-purpose="Makes apps reachable without opening public web ports on the server."
                   data-x="200"
                   data-y="540"
                   style="left: 200px; top: 540px"
@@ -1186,7 +1231,7 @@
                 >
                   <span class="node-symbol" aria-hidden="true">CF</span
                   ><span class="node-name">Cloudflare Tunnel</span
-                  ><span class="node-kind">Public entry point</span
+                  ><span class="node-kind">Makes apps reachable without opening public web ports on the server.</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
                   ></button
@@ -1194,6 +1239,7 @@
                   type="button"
                   class="map-node"
                   data-node="traefik"
+                  data-purpose="Sends each web request to the right app."
                   data-x="552"
                   data-y="540"
                   style="left: 552px; top: 540px"
@@ -1202,7 +1248,7 @@
                 >
                   <span class="node-symbol" aria-hidden="true">NET</span
                   ><span class="node-name">Traefik</span
-                  ><span class="node-kind">Ingress routing</span
+                  ><span class="node-kind">Sends each web request to the right app.</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
                   ></button
@@ -1210,6 +1256,7 @@
                   type="button"
                   class="map-node"
                   data-node="prometheus"
+                  data-purpose="Collects and stores metrics from the server and apps."
                   data-x="728"
                   data-y="372"
                   style="left: 728px; top: 372px"
@@ -1218,7 +1265,7 @@
                 >
                   <span class="node-symbol" aria-hidden="true">PROM</span
                   ><span class="node-name">Prometheus</span
-                  ><span class="node-kind">Metrics collection</span
+                  ><span class="node-kind">Collects and stores metrics from the server and apps.</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
                   ></button
@@ -1226,6 +1273,7 @@
                   type="button"
                   class="map-node"
                   data-node="grafana"
+                  data-purpose="Turns metrics into dashboards for checking health and performance."
                   data-x="904"
                   data-y="372"
                   style="left: 904px; top: 372px"
@@ -1234,7 +1282,7 @@
                 >
                   <span class="node-symbol" aria-hidden="true">DASH</span
                   ><span class="node-name">Grafana</span
-                  ><span class="node-kind">Monitoring dashboards</span
+                  ><span class="node-kind">Turns metrics into dashboards for checking health and performance.</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
                   ></button
@@ -1242,6 +1290,7 @@
                   type="button"
                   class="map-node"
                   data-node="poker"
+                  data-purpose="Helps you practice poker decisions and study GTO strategy."
                   data-x="904"
                   data-y="570"
                   style="left: 904px; top: 570px"
@@ -1250,7 +1299,7 @@
                 >
                   <span class="node-symbol" aria-hidden="true">♠</span
                   ><span class="node-name">RangeLab</span
-                  ><span class="node-kind">Poker GTO practice</span
+                  ><span class="node-kind">Helps you practice poker decisions and study GTO strategy.</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
                   ></button
@@ -1258,6 +1307,7 @@
                   type="button"
                   class="map-node"
                   data-node="wallet"
+                  data-purpose="Organizes credit cards, statements, spending, and benefits."
                   data-x="728"
                   data-y="570"
                   style="left: 728px; top: 570px"
@@ -1266,19 +1316,13 @@
                 >
                   <span class="node-symbol" aria-hidden="true">CARD</span
                   ><span class="node-name">Credit Wallet</span
-                  ><span class="node-kind">Private card tracker</span
+                  ><span class="node-kind">Organizes credit cards, statements, spending, and benefits.</span
                   ><span class="node-prompt"
                     >Explore <span aria-hidden="true">+</span></span
                   >
                 </button>
               </div>
             </div>
-            <p class="map-note tree-caption">
-              Monitoring arrows show returned metrics and query results.
-              Prometheus initiates scrapes; Grafana initiates queries. Select a
-              node to explore its connections. Click blank diagram space to
-              close its explanation.
-            </p>
             <ul class="sr-only" aria-label="Diagram connections">
               <li>OVH Cloud → Ubuntu Server: Hosts Ubuntu.</li>
               <li>Ubuntu Server → K3s: Runs K3s.</li>
@@ -1325,7 +1369,7 @@
             </ul>
             <div class="component-notes" aria-live="polite" aria-atomic="false">
               <p class="component-empty" hidden>
-                Select a component above to open its explanation.
+                Select a component for a quick look.
               </p>
               <article
                 class="component-detail"
@@ -1348,28 +1392,15 @@
                     Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
-                <p class="detail-role">The machine behind the cluster.</p>
-                <div class="detail-columns">
-                  <div>
-                    <h4>In this setup</h4>
-                    <p>
-                      An OVH Cloud VPS provides the compute and disk for the
-                      production server. It replaced the original Windows and
-                      Hyper-V host; the same GitOps approach now runs on a cloud
-                      VM.
-                    </p>
-                  </div>
-                  <div>
-                    <h4>How it connects</h4>
-                    <p>Hosts Ubuntu Server, which runs the single K3s node.</p>
-                    <a
+                <p class="detail-role">Provides compute and storage for the server.</p>
+                <div class="detail-links">
+                  <a
                       class="text-link"
                       href="https://github.com/ryanyychen-home/k3s-server"
                       target="_blank"
                       rel="noopener noreferrer"
                       >Explore the source <span aria-hidden="true">↗</span></a
                     >
-                  </div>
                 </div>
               </article>
               <article
@@ -1393,31 +1424,15 @@
                     Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
-                <p class="detail-role">A Linux home for the platform.</p>
-                <div class="detail-columns">
-                  <div>
-                    <h4>In this setup</h4>
-                    <p>
-                      Ubuntu is the operating system on the VPS. K3s runs as a
-                      system service here, while the applications run in
-                      containers inside Kubernetes. Host setup and Kubernetes
-                      configuration are separate responsibilities.
-                    </p>
-                  </div>
-                  <div>
-                    <h4>How it connects</h4>
-                    <p>
-                      Runs on the OVH VPS and supplies the operating-system
-                      environment for K3s.
-                    </p>
-                    <a
+                <p class="detail-role">Runs the operating system and services behind the apps.</p>
+                <div class="detail-links">
+                  <a
                       class="text-link"
                       href="https://github.com/ryanyychen-home/k3s-server"
                       target="_blank"
                       rel="noopener noreferrer"
                       >Explore the source <span aria-hidden="true">↗</span></a
                     >
-                  </div>
                 </div>
               </article>
               <article
@@ -1441,35 +1456,15 @@
                     Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
-                <p class="detail-role">
-                  One node. The control plane and the workloads.
-                </p>
-                <div class="detail-columns">
-                  <div>
-                    <h4>In this setup</h4>
-                    <p>
-                      K3s packages Kubernetes (k8s) into a lightweight
-                      distribution. This cluster uses a single node for both
-                      control-plane and worker responsibilities: it manages the
-                      desired workloads, starts containers, and provides
-                      Services and storage for the apps.
-                    </p>
-                  </div>
-                  <div>
-                    <h4>How it connects</h4>
-                    <p>
-                      Runs on Ubuntu, receives configuration through Argo CD,
-                      pulls application images from GHCR, and runs the workloads
-                      behind Traefik.
-                    </p>
-                    <a
+                <p class="detail-role">Runs and manages the app containers on one server.</p>
+                <div class="detail-links">
+                  <a
                       class="text-link"
                       href="https://github.com/ryanyychen-home/k3s-server"
                       target="_blank"
                       rel="noopener noreferrer"
                       >Explore the source <span aria-hidden="true">↗</span></a
                     >
-                  </div>
                 </div>
               </article>
               <article
@@ -1493,34 +1488,15 @@
                     Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
-                <p class="detail-role">
-                  The useful things at the end of the stack.
-                </p>
-                <div class="detail-columns">
-                  <div>
-                    <h4>In this setup</h4>
-                    <p>
-                      Mahjong Tracker, RangeLab, Credit Wallet, and this landing
-                      page run as Kubernetes workloads. Each app repository owns
-                      its deployment manifests, Service, and Ingress. Mahjong
-                      and Credit Wallet also use persistent storage for their
-                      SQLite databases and daily backup snapshots.
-                    </p>
-                  </div>
-                  <div>
-                    <h4>How it connects</h4>
-                    <p>
-                      K3s runs the containers. Traefik sends requests to each
-                      app through its Kubernetes Service.
-                    </p>
-                    <a
+                <p class="detail-role">Provides the tools you can use on this server.</p>
+                <div class="detail-links">
+                  <a
                       class="text-link"
                       href="https://github.com/ryanyychen-home"
                       target="_blank"
                       rel="noopener noreferrer"
                       >Explore the source <span aria-hidden="true">↗</span></a
                     >
-                  </div>
                 </div>
               </article>
               <article
@@ -1544,35 +1520,15 @@
                     Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
-                <p class="detail-role">
-                  Configuration that can be reviewed and repeated.
-                </p>
-                <div class="detail-columns">
-                  <div>
-                    <h4>In this setup</h4>
-                    <p>
-                      The k3s-server repository separates platform components
-                      from application registrations. App repositories own their
-                      own manifests. Publishing workflows commit new image
-                      references back to Git; Argo CD watches those repositories
-                      and reconciles the declared state.
-                    </p>
-                  </div>
-                  <div>
-                    <h4>How it connects</h4>
-                    <p>
-                      Provides the manifests Argo CD applies. GitHub Actions
-                      updates image references after publishing an application
-                      image.
-                    </p>
-                    <a
+                <p class="detail-role">Stores the code and configuration for repeatable deployments.</p>
+                <div class="detail-links">
+                  <a
                       class="text-link"
                       href="https://github.com/ryanyychen-home"
                       target="_blank"
                       rel="noopener noreferrer"
                       >Explore the source <span aria-hidden="true">↗</span></a
                     >
-                  </div>
                 </div>
               </article>
               <article
@@ -1596,35 +1552,15 @@
                     Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
-                <p class="detail-role">
-                  Turn a code change into a deployable image.
-                </p>
-                <div class="detail-columns">
-                  <div>
-                    <h4>In this setup</h4>
-                    <p>
-                      Repository workflows build and publish container images to
-                      GitHub Container Registry. They then record a versioned
-                      image reference in the app manifests. The landing page
-                      workflow also checks the packaged server’s cache headers
-                      before updating its deployment.
-                    </p>
-                  </div>
-                  <div>
-                    <h4>How it connects</h4>
-                    <p>
-                      Publishes to GHCR and writes the image reference back to
-                      Git. Argo CD handles the subsequent cluster
-                      reconciliation.
-                    </p>
-                    <a
+                <p class="detail-role">Builds and publishes a container image when code changes.</p>
+                <div class="detail-links">
+                  <a
                       class="text-link"
                       href="https://github.com/ryanyychen-home/k3s-server-landing"
                       target="_blank"
                       rel="noopener noreferrer"
                       >Explore the source <span aria-hidden="true">↗</span></a
                     >
-                  </div>
                 </div>
               </article>
               <article
@@ -1648,33 +1584,15 @@
                     Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
-                <p class="detail-role">
-                  A home for the built application images.
-                </p>
-                <div class="detail-columns">
-                  <div>
-                    <h4>In this setup</h4>
-                    <p>
-                      GitHub Container Registry stores the container images
-                      produced by the publishing workflows. Deployments refer to
-                      a specific version or digest rather than relying on an
-                      image that changes under the same reference.
-                    </p>
-                  </div>
-                  <div>
-                    <h4>How it connects</h4>
-                    <p>
-                      Receives images from GitHub Actions. K3s pulls the
-                      referenced images when the workload configuration changes.
-                    </p>
-                    <a
+                <p class="detail-role">Stores built container images for deployment.</p>
+                <div class="detail-links">
+                  <a
                       class="text-link"
                       href="https://github.com/ryanyychen-home"
                       target="_blank"
                       rel="noopener noreferrer"
                       >Explore the source <span aria-hidden="true">↗</span></a
                     >
-                  </div>
                 </div>
               </article>
               <article
@@ -1698,33 +1616,15 @@
                     Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
-                <p class="detail-role">Keep the cluster aligned with Git.</p>
-                <div class="detail-columns">
-                  <div>
-                    <h4>In this setup</h4>
-                    <p>
-                      Terraform bootstraps Argo CD and its GitOps roots. Argo CD
-                      then manages the platform components and app registrations
-                      from Git, applying desired changes and correcting drift.
-                      K3s owns the bundled Traefik installation; Argo CD manages
-                      its configuration.
-                    </p>
-                  </div>
-                  <div>
-                    <h4>How it connects</h4>
-                    <p>
-                      Reads platform and app manifests from Git and applies them
-                      to K3s. Its administrative interface is protected with
-                      Cloudflare Access.
-                    </p>
-                    <a
+                <p class="detail-role">Keeps deployed apps in sync with Git.</p>
+                <div class="detail-links">
+                  <a
                       class="text-link"
                       href="https://github.com/ryanyychen-home/k3s-server"
                       target="_blank"
                       rel="noopener noreferrer"
                       >Explore the source <span aria-hidden="true">↗</span></a
                     >
-                  </div>
                 </div>
               </article>
               <article
@@ -1748,33 +1648,15 @@
                     Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
-                <p class="detail-role">Establish the starting point.</p>
-                <div class="detail-columns">
-                  <div>
-                    <h4>In this setup</h4>
-                    <p>
-                      The existing production Terraform configuration manages
-                      the Argo CD bootstrap inside the cluster. A separate
-                      first-install workflow can connect to a clean VM over SSH,
-                      install K3s, and bootstrap Argo CD. It does not provision
-                      the VPS through a cloud-provider API.
-                    </p>
-                  </div>
-                  <div>
-                    <h4>How it connects</h4>
-                    <p>
-                      Installs the initial Argo CD release and GitOps roots;
-                      Argo CD becomes the ongoing reconciler for Git-managed
-                      configuration.
-                    </p>
-                    <a
+                <p class="detail-role">Sets up the infrastructure and initial deployment tools.</p>
+                <div class="detail-links">
+                  <a
                       class="text-link"
                       href="https://github.com/ryanyychen-home/k3s-server/tree/main/terraform"
                       target="_blank"
                       rel="noopener noreferrer"
                       >Explore the source <span aria-hidden="true">↗</span></a
                     >
-                  </div>
                 </div>
               </article>
               <article
@@ -1798,24 +1680,9 @@
                     Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
-                <p class="detail-role">A hostname is the front door.</p>
-                <div class="detail-columns">
-                  <div>
-                    <h4>In this setup</h4>
-                    <p>
-                      Visitors open an app hostname such as mahjong.uuchen.dev,
-                      poker.uuchen.dev, cards.uuchen.dev, or landing.uuchen.dev
-                      over HTTPS. The personal website at uuchen.dev is hosted
-                      separately and is not served by this cluster.
-                    </p>
-                  </div>
-                  <div>
-                    <h4>How it connects</h4>
-                    <p>
-                      Connects to Cloudflare over HTTPS. The requested hostname
-                      is preserved so Traefik can choose the right app.
-                    </p>
-                    <a
+                <p class="detail-role">Opens the hosted apps over HTTPS.</p>
+                <div class="detail-links">
+                  <a
                       class="text-link"
                       href="https://uuchen.dev"
                       target="_blank"
@@ -1823,7 +1690,6 @@
                       >Visit my personal website
                       <span aria-hidden="true">↗</span></a
                     >
-                  </div>
                 </div>
               </article>
               <article
@@ -1847,34 +1713,15 @@
                     Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
-                <p class="detail-role">
-                  Publish the apps without public web ports on the VPS.
-                </p>
-                <div class="detail-columns">
-                  <div>
-                    <h4>In this setup</h4>
-                    <p>
-                      Cloudflare terminates public HTTPS. The cloudflared
-                      connector runs inside the cluster and establishes an
-                      outbound tunnel. The wildcard route for *.uuchen.dev
-                      forwards app traffic through that tunnel to the internal
-                      Traefik Service.
-                    </p>
-                  </div>
-                  <div>
-                    <h4>How it connects</h4>
-                    <p>
-                      Receives HTTPS requests from visitors and forwards them to
-                      Traefik. Administrative access is protected separately.
-                    </p>
-                    <a
+                <p class="detail-role">Makes apps reachable without opening public web ports on the server.</p>
+                <div class="detail-links">
+                  <a
                       class="text-link"
                       href="https://github.com/ryanyychen-home/k3s-server"
                       target="_blank"
                       rel="noopener noreferrer"
                       >Explore the source <span aria-hidden="true">↗</span></a
                     >
-                  </div>
                 </div>
               </article>
               <article
@@ -1898,34 +1745,15 @@
                     Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
-                <p class="detail-role">
-                  The hostname decides where a request goes.
-                </p>
-                <div class="detail-columns">
-                  <div>
-                    <h4>In this setup</h4>
-                    <p>
-                      Traefik is the ingress controller bundled with K3s. It
-                      runs behind an internal ClusterIP Service. Each app
-                      defines an Ingress hostname; Traefik matches the incoming
-                      request and forwards it to the app’s Kubernetes Service.
-                    </p>
-                  </div>
-                  <div>
-                    <h4>How it connects</h4>
-                    <p>
-                      Receives requests from Cloudflare Tunnel, then routes them
-                      through Services to application pods. Unmatched hostnames
-                      do not have an application route.
-                    </p>
-                    <a
+                <p class="detail-role">Sends each web request to the right app.</p>
+                <div class="detail-links">
+                  <a
                       class="text-link"
                       href="https://github.com/ryanyychen-home/k3s-server"
                       target="_blank"
                       rel="noopener noreferrer"
                       >Explore the source <span aria-hidden="true">↗</span></a
                     >
-                  </div>
                 </div>
               </article>
               <article
@@ -1949,32 +1777,15 @@
                     Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
-                <p class="detail-role">
-                  The map of the projects and the platform.
-                </p>
-                <div class="detail-columns">
-                  <div>
-                    <h4>In this setup</h4>
-                    <p>
-                      This static site is packaged in an nginx container and
-                      deployed to K3s. It introduces the server, links to the
-                      hosted apps, and explains the architecture.
-                    </p>
-                  </div>
-                  <div>
-                    <h4>How it connects</h4>
-                    <p>
-                      A workload in K3s, reached through Cloudflare Tunnel,
-                      Traefik, and its Kubernetes Service.
-                    </p>
-                    <a
+                <p class="detail-role">Helps visitors discover the apps and explore the platform.</p>
+                <div class="detail-links">
+                  <a
                       class="text-link"
                       href="https://github.com/ryanyychen-home/k3s-server-landing"
                       target="_blank"
                       rel="noopener noreferrer"
                       >Open the repository <span aria-hidden="true">↗</span></a
                     >
-                  </div>
                 </div>
               </article>
               <article
@@ -1998,33 +1809,15 @@
                     Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
-                <p class="detail-role">
-                  Record the games. Compare the results. Settle up.
-                </p>
-                <div class="detail-columns">
-                  <div>
-                    <h4>In this setup</h4>
-                    <p>
-                      Mahjong Tracker records session results, rankings, trends,
-                      and settlements. Its SQLite database and backup snapshots
-                      use persistent Kubernetes storage.
-                    </p>
-                  </div>
-                  <div>
-                    <h4>How it connects</h4>
-                    <p>
-                      A separate workload in K3s with its own Service and
-                      Ingress hostname, reached through the same Cloudflare and
-                      Traefik entry path.
-                    </p>
-                    <a
+                <p class="detail-role">Tracks mahjong results, rankings, and payments between friends.</p>
+                <div class="detail-links">
+                  <a
                       class="text-link"
                       href="https://github.com/ryanyychen-home/mahjong-tracker"
                       target="_blank"
                       rel="noopener noreferrer"
                       >Open the repository <span aria-hidden="true">↗</span></a
                     >
-                  </div>
                 </div>
               </article>
               <article
@@ -2048,36 +1841,16 @@
                     Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
-                <p class="detail-role">
-                  Practice GTO decisions. Learn by playing.
-                </p>
-                <div class="detail-columns">
-                  <div>
-                    <h4>In this setup</h4>
-                    <p>
-                      Study solved heads-up spots with precomputed action
-                      frequencies and expected-value differences, or practice
-                      full hands against simulated opponents. RangeLab is for
-                      learning GTO strategy in different situations and playing
-                      for fun.
-                    </p>
-                  </div>
-                  <div>
-                    <h4>How it connects</h4>
-                    <p>
-                      Runs as a static site in K3s at poker.uuchen.dev.
-                      Decisions and hand simulation run in the browser; solved
-                      study data is generated offline on my PC, so the VPS
-                      serves the app and data without running a poker solver.
-                    </p>
-                    <div class="monitoring-links">
-                      <a
+                <p class="detail-role">Helps you practice poker decisions and study GTO strategy.</p>
+                <div class="detail-links">
+                  <a
                         class="text-link"
                         href="https://poker.uuchen.dev"
                         target="_blank"
                         rel="noopener noreferrer"
                         >Open app <span aria-hidden="true">↗</span></a
-                      ><a
+                      >
+                  <a
                         class="text-link"
                         href="https://github.com/ryanyychen-home/poker-gto-trainer"
                         target="_blank"
@@ -2085,8 +1858,6 @@
                         >Open the repository
                         <span aria-hidden="true">↗</span></a
                       >
-                    </div>
-                  </div>
                 </div>
               </article>
               <article
@@ -2110,37 +1881,16 @@
                     Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
-                <p class="detail-role">
-                  Organize cards. Review statements. Understand spending.
-                </p>
-                <div class="detail-columns">
-                  <div>
-                    <h4>In this setup</h4>
-                    <p>
-                      Credit Wallet tracks credit cards, benefits, statement
-                      transactions, and spending. PDF imports can be reviewed
-                      and edited before saving. Accounts are created by the
-                      administrator; the public, read-only preview uses
-                      fictional data.
-                    </p>
-                  </div>
-                  <div>
-                    <h4>How it connects</h4>
-                    <p>
-                      A Django app served by Gunicorn and WhiteNoise in K3s at
-                      cards.uuchen.dev, behind Cloudflare Tunnel and Traefik.
-                      Each signed-in user has a separate wallet. SQLite records
-                      and daily backup snapshots use persistent Kubernetes
-                      storage.
-                    </p>
-                    <div class="monitoring-links">
-                      <a
+                <p class="detail-role">Organizes credit cards, statements, spending, and benefits.</p>
+                <div class="detail-links">
+                  <a
                         class="text-link"
                         href="https://cards.uuchen.dev/preview/"
                         target="_blank"
                         rel="noopener noreferrer"
                         >Preview app <span aria-hidden="true">↗</span></a
-                      ><a
+                      >
+                  <a
                         class="text-link"
                         href="https://github.com/ryanyychen-home/card-wallet"
                         target="_blank"
@@ -2148,8 +1898,6 @@
                         >Open the repository
                         <span aria-hidden="true">↗</span></a
                       >
-                    </div>
-                  </div>
                 </div>
               </article>
               <article
@@ -2173,45 +1921,23 @@
                     Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
-                <p class="detail-role">
-                  Collect the measurements. Retain the history.
-                </p>
-                <div class="detail-columns">
-                  <div>
-                    <h4>In this setup</h4>
-                    <p>
-                      Prometheus scrapes server, container, Kubernetes state,
-                      Traefik, Cloudflare connector, and Mahjong metrics every
-                      60 seconds. node-exporter and kube-state-metrics supply
-                      host and object data. A dedicated persistent volume
-                      retains seven days or 4 GB of metric blocks, whichever
-                      comes first.
-                    </p>
-                  </div>
-                  <div>
-                    <h4>How it connects</h4>
-                    <p>
-                      Runs in K3s and supplies Grafana’s data source. Mahjong
-                      exposes a separate internal metrics endpoint. The
-                      Prometheus query UI requires Cloudflare Access.
-                    </p>
-                    <div class="monitoring-links">
-                      <a
+                <p class="detail-role">Collects and stores metrics from the server and apps.</p>
+                <div class="detail-links">
+                  <a
                         class="text-link"
                         href="https://prometheus.uuchen.dev"
                         target="_blank"
                         rel="noopener noreferrer"
                         >Protected query UI
                         <span aria-hidden="true">↗</span></a
-                      ><a
+                      >
+                  <a
                         class="text-link"
                         href="https://github.com/ryanyychen-home/k3s-server/blob/main/cluster/prometheus.yaml"
                         target="_blank"
                         rel="noopener noreferrer"
                         >Configuration <span aria-hidden="true">↗</span></a
                       >
-                    </div>
-                  </div>
                 </div>
               </article>
               <article
@@ -2235,51 +1961,30 @@
                     Close <span aria-hidden="true">×</span>
                   </button>
                 </div>
-                <p class="detail-role">
-                  Understand the server and the apps at a glance.
-                </p>
-                <div class="detail-columns">
-                  <div>
-                    <h4>In this setup</h4>
-                    <p>
-                      Grafana queries the internal Prometheus data source. Its
-                      VM Overview dashboard shows CPU, memory, disk, and network
-                      activity; a separate Mahjong Tracker dashboard shows
-                      application health, API traffic, latency, database errors,
-                      and backup freshness. Both dashboards refresh once per
-                      minute.
-                    </p>
-                  </div>
-                  <div>
-                    <h4>How it connects</h4>
-                    <p>
-                      Argo CD provisions Grafana and its dashboards. Browser
-                      access is protected by Cloudflare Access; these dashboards
-                      are not public.
-                    </p>
-                    <div class="monitoring-links">
-                      <a
+                <p class="detail-role">Turns metrics into dashboards for checking health and performance.</p>
+                <div class="detail-links">
+                  <a
                         class="text-link"
                         href="https://grafana.uuchen.dev/d/vm-overview"
                         target="_blank"
                         rel="noopener noreferrer"
                         >Protected VM dashboard
                         <span aria-hidden="true">↗</span></a
-                      ><a
+                      >
+                  <a
                         class="text-link"
                         href="https://grafana.uuchen.dev/d/mahjong-app"
                         target="_blank"
                         rel="noopener noreferrer"
                         >Mahjong dashboard <span aria-hidden="true">↗</span></a
-                      ><a
+                      >
+                  <a
                         class="text-link"
                         href="https://github.com/ryanyychen-home/k3s-server/blob/main/cluster/grafana.yaml"
                         target="_blank"
                         rel="noopener noreferrer"
                         >Configuration <span aria-hidden="true">↗</span></a
                       >
-                    </div>
-                  </div>
                 </div>
               </article>
             </div>

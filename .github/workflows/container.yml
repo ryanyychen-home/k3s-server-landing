@@ -68,7 +68,8 @@ jobs:
           icon=$(grep -oE '/favicon\.[0-9a-f]{16}\.svg' /tmp/landing.html)
           script=$(grep -oE '/freshness\.[0-9a-f]{16}\.js' /tmp/landing.html)
           architecture=$(grep -oE '/architecture\.[0-9a-f]{16}\.js' /tmp/landing.html)
-          for route in / /index.html "$css" "$icon" "$script" "$architecture" /robots.txt /sitemap.xml; do
+          theme=$(grep -oE '/theme\.[0-9a-f]{16}\.js' /tmp/landing.html)
+          for route in / /index.html "$css" "$icon" "$script" "$architecture" "$theme" /robots.txt /sitemap.xml; do
             curl --fail --silent --show-error --dump-header /tmp/landing-headers \
               --output /dev/null "$base$route"
             tr -d '\r' < /tmp/landing-headers | grep -qi '^cache-control: no-cache$'

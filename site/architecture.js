@@ -54,6 +54,125 @@
     '(prefers-reduced-motion: reduce)',
   );
   const compactViewport = window.matchMedia('(min-width: 1180px)');
+  const mobileViewport = window.matchMedia('(max-width: 860px)');
+  const mobileView = explorer.querySelector('.mobile-architecture');
+  const mobilePaths = mobileView.querySelector('.mobile-paths');
+  const mobileComponents = mobileView.querySelector('.mobile-components');
+  const mobilePanels = new Map();
+  const mobileCards = new Map();
+  let mobileCategory = 'hosting';
+
+  const mobileOrder = {
+    hosting: ['ovh', 'ubuntu', 'k3s', 'apps', 'landing', 'mahjong', 'poker', 'wallet', 'traefik', 'prometheus', 'grafana'],
+    delivery: ['git', 'actions', 'ghcr', 'terraform', 'argocd', 'k3s'],
+    traffic: ['visitors', 'cloudflare', 'traefik', 'apps'],
+    monitoring: ['k3s', 'mahjong', 'traefik', 'cloudflare', 'prometheus', 'grafana'],
+  };
+  const nodeById = new Map(nodes.map((node) => [node.dataset.node, node]));
+  const noteById = new Map(notes.map((note) => [note.dataset.component, note]));
+  const nodeName = (id) => nodeById.get(id).querySelector('.node-name').textContent.trim();
+
+  function showMobileCategory(category) {
+    mobileCategory = category;
+    mobilePaths.querySelectorAll('button').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.category === category));
+    });
+    mobilePanels.forEach((panel, key) => { panel.hidden = key !== category; });
+  }
+
+  // Share topology with the map; use purpose-first copy in the narrow view.
+  filters.forEach((filter) => {
+    const category = filter.value;
+    const label = filter.closest('label').querySelector('span:last-child').textContent.trim();
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.category = category;
+    button.textContent = label;
+    button.setAttribute('aria-controls', `mobile-path-${category}`);
+    button.addEventListener('click', () => showMobileCategory(category));
+    mobilePaths.append(button);
+
+    const panel = document.createElement('section');
+    panel.id = `mobile-path-${category}`;
+    panel.setAttribute('aria-label', label);
+    panel.className = 'mobile-path';
+    const connections = edges.filter((edge) => edge.dataset.connection === category);
+    const ids = new Set(connections.flatMap((edge) => [edge.dataset.from, edge.dataset.to]));
+    const count = document.createElement('p');
+    count.className = 'mobile-path-count';
+    count.textContent = `${ids.size} components · ${connections.length} connections`;
+    panel.append(count);
+
+    mobileOrder[category].filter((id) => ids.has(id)).map((id) => nodeById.get(id)).forEach((node) => {
+      const id = node.dataset.node;
+      const note = noteById.get(id);
+      const card = document.createElement('details');
+      card.className = 'mobile-component';
+      card.setAttribute('name', `architecture-${category}`);
+      const summary = document.createElement('summary');
+      const title = document.createElement('span');
+      const name = document.createElement('strong');
+      name.textContent = nodeName(id);
+      const purpose = document.createElement('span');
+      purpose.className = 'mobile-purpose';
+      purpose.textContent = node.querySelector('.node-kind').textContent;
+      title.append(name, purpose);
+      const plus = document.createElement('span');
+      plus.className = 'mobile-component-toggle';
+      plus.setAttribute('aria-hidden', 'true');
+      summary.append(title, plus);
+      card.append(summary);
+      const body = document.createElement('div');
+      body.className = 'mobile-component-body';
+      const list = document.createElement('ul');
+      list.className = 'mobile-connections';
+      const relationships = new Map();
+      connections.filter((edge) => edge.dataset.from === id || edge.dataset.to === id).forEach((edge) => {
+        const outgoing = edge.dataset.from === id;
+        const other = outgoing ? edge.dataset.to : edge.dataset.from;
+        const verb = outgoing ? edge.dataset.outgoing : edge.dataset.incoming;
+        if (!relationships.has(verb)) relationships.set(verb, new Set());
+        relationships.get(verb).add(other);
+      });
+      relationships.forEach((targets, verb) => {
+        const item = document.createElement('li');
+        const relation = document.createElement('span');
+        relation.textContent = verb;
+        const links = document.createElement('div');
+        links.className = 'mobile-connection-targets';
+        targets.forEach((other) => {
+          const target = document.createElement('button');
+          target.type = 'button';
+          target.textContent = nodeName(other);
+          target.setAttribute('aria-label', `${verb} ${nodeName(other)}`);
+          target.addEventListener('click', () => openMobileComponent(other));
+          links.append(target);
+        });
+        item.append(relation, links);
+        list.append(item);
+      });
+      body.append(list, note.querySelector('.detail-links').cloneNode(true));
+      card.append(body);
+      mobileCards.set(`${category}:${id}`, card);
+      panel.append(card);
+    });
+    mobilePanels.set(category, panel);
+    mobileComponents.append(panel);
+  });
+  showMobileCategory(mobileCategory);
+  mobileView.hidden = false;
+
+  function openMobileComponent(id) {
+    if (!mobileCards.has(`${mobileCategory}:${id}`)) {
+      const category = filters.find((filter) => mobileCards.has(`${filter.value}:${id}`))?.value;
+      if (!category) return;
+      showMobileCategory(category);
+    }
+    const card = mobileCards.get(`${mobileCategory}:${id}`);
+    card.open = true;
+    card.querySelector('summary').focus({ preventScroll: true });
+    card.scrollIntoView({ block: 'nearest', behavior: motionPreference.matches ? 'auto' : 'smooth' });
+  }
   const runningAnimations = new Set();
   const motionTiming = { exit: 140, enter: 220, move: 260 };
   let filterRevision = 0;
@@ -93,7 +212,7 @@
   async function transitionFilters() {
     const revision = ++filterRevision;
     stopAnimations();
-    if (motionPreference.matches || typeof graph.animate !== 'function') {
+    if (mobileViewport.matches || motionPreference.matches || typeof graph.animate !== 'function') {
       applyFilters();
       return;
     }
@@ -517,9 +636,8 @@
 
   function applyFilters() {
     const compact = compactViewport.matches;
-    const verticalScale = compact
-      ? Math.max(0.4, Math.min(0.5, (window.innerHeight - 400) / 686))
-      : 1;
+    // Purpose sentences need full-height cards, including on laptop screens.
+    const verticalScale = 1;
     explorer.classList.toggle('is-compact', compact);
     graph.style.setProperty('--node-height', `${116 * verticalScale}px`);
     const selected = new Set(
@@ -608,7 +726,7 @@
     }
     selectNode(activeNode);
     empty.textContent = selected.size
-      ? 'Select a component above to open its explanation.'
+      ? 'Select a component for a quick look.'
       : 'Choose a category above to explore the map.';
     graph.closest('.tree-scroll').scrollLeft = 0;
   }
@@ -691,6 +809,10 @@
   explorer.classList.add('is-enhanced');
 
   function openComponent(id, trigger = null) {
+    if (mobileViewport.matches) {
+      openMobileComponent(id);
+      return;
+    }
     const node = nodes.find((node) => node.dataset.node === id);
     const note = notes.find((note) => note.dataset.component === id);
     if (!node || !note) return;
