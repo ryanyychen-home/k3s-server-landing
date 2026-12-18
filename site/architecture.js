@@ -53,7 +53,7 @@
   const motionPreference = window.matchMedia(
     '(prefers-reduced-motion: reduce)',
   );
-  const compactViewport = window.matchMedia('(min-width: 1180px)');
+  const compactViewport = window.matchMedia('(min-width: 861px)');
   const mobileViewport = window.matchMedia('(max-width: 860px)');
   const mobileView = explorer.querySelector('.mobile-architecture');
   const mobilePaths = mobileView.querySelector('.mobile-paths');
@@ -364,15 +364,43 @@
       note.hidden = note.dataset.component !== id;
     });
     empty.hidden = id !== null;
-    if (id && trigger && compactViewport.matches) {
-      const bounds = explorer.getBoundingClientRect();
-      if (bounds.top < 16 || bounds.bottom > window.innerHeight - 16) {
-        explorer.scrollIntoView({
-          block: 'start',
-          behavior: motionPreference.matches ? 'auto' : 'smooth',
-        });
-      }
+    fitExplorer();
+    if (id && trigger && !mobileViewport.matches) revealExplorer();
+  }
+
+  function fitExplorer() {
+    const viewport = graph.closest('.tree-scroll');
+    if (mobileViewport.matches) {
+      viewport.style.removeProperty('height');
+      graph.style.removeProperty('transform');
+      graph.style.removeProperty('margin-left');
+      return;
     }
+    const style = getComputedStyle(viewport);
+    const horizontalPadding = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+    const verticalPadding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+    const width = graph.offsetWidth;
+    const height = graph.offsetHeight;
+    const availableWidth = viewport.clientWidth - horizontalPadding;
+    // Reserve space for filters and the description before fitting the whole model.
+    const chromeHeight = explorer.offsetHeight - viewport.offsetHeight;
+    const availableHeight = Math.max(80, window.innerHeight - 32 - chromeHeight - verticalPadding);
+    const scale = Math.min(1, availableWidth / width, availableHeight / height);
+    graph.style.transform = `scale(${scale})`;
+    graph.style.marginLeft = `${Math.max(0, (availableWidth - width * scale) / 2)}px`;
+    viewport.style.height = `${Math.ceil(height * scale + verticalPadding)}px`;
+    viewport.scrollTop = 0;
+    viewport.scrollLeft = 0;
+  }
+
+  function revealExplorer() {
+    const bounds = explorer.getBoundingClientRect();
+    // Only correct an obscured explorer. An immediate adjustment also cancels
+    // native focus scrolling, so rapid node switching never queues page motion.
+    const top = bounds.top < 15 ? bounds.top - 16
+      : bounds.bottom > window.innerHeight - 15 ? bounds.bottom - window.innerHeight + 16
+      : 0;
+    if (top) window.scrollBy({ top, behavior: 'instant' });
   }
 
   function positionsFor(key) {
@@ -771,7 +799,7 @@
       }
       if (!direction && !['Home', 'End'].includes(event.key)) return;
       event.preventDefault();
-      next?.focus();
+      next?.focus({ preventScroll: true });
     });
   });
 
@@ -779,14 +807,14 @@
     button.hidden = false;
     button.addEventListener('click', () => {
       selectNode(null);
-      origin?.focus();
+      origin?.focus({ preventScroll: true });
     });
   });
   explorer.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || activeNode === null) return;
     event.preventDefault();
     selectNode(null);
-    origin?.focus();
+    origin?.focus({ preventScroll: true });
   });
 
   graph.closest('.tree-scroll').addEventListener('click', (event) => {
@@ -807,6 +835,7 @@
   });
   applyFilters();
   explorer.classList.add('is-enhanced');
+  document.fonts?.ready.then(fitExplorer);
 
   function openComponent(id, trigger = null) {
     if (mobileViewport.matches) {
@@ -831,10 +860,7 @@
     const heading = note.querySelector('h3');
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
-    (compactViewport.matches ? explorer : note).scrollIntoView({
-      block: 'start',
-      behavior: motionPreference.matches ? 'auto' : 'smooth',
-    });
+    revealExplorer();
   }
 
   document.querySelectorAll('[data-open-component]').forEach((link) => {

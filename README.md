@@ -2,13 +2,13 @@
 
 **k3s-server** · [Sites](#sites) · [The server](#architecture) · [Repositories ↗](https://github.com/ryanyychen-home) · [Personal website ↗](https://uuchen.dev)
 
-Ryan Chen’s personal server
+Yu You Chen’s personal server
 
-# A home for things I build.
+# K3s homelab architecture and GitOps.
 
-Personal projects, running on a small K3s cluster. This is the hub for apps I host on an Ubuntu VPS on OVH Cloud, and a look at the infrastructure that keeps them running.
+I’m Yu You Chen (Ryan Chen). This site documents my single-node K3s platform on an OVH Cloud Ubuntu VPS, its architecture, and its GitOps deployment workflow.
 
-**[Browse all homelab repos ↗](https://github.com/ryanyychen-home)** · [Explore the sites ↓](#sites)
+**[Browse all homelab repos ↗](https://github.com/ryanyychen-home)** · [Explore the architecture ↓](#architecture)
 
 Curious how it’s built? Explore the apps, infrastructure, and deployment configuration in [ryanyychen-home ↗](https://github.com/ryanyychen-home).
 
@@ -87,7 +87,7 @@ Keep credit cards, benefits, statement transactions, and spending organized in o
 
 Behind the sites
 
-## A small server.<br />A hands-on playground.
+## How the K3s platform fits together.
 
 K3s is a lightweight version of Kubernetes (k8s), the platform that runs these apps. Mine runs on an Ubuntu VPS on OVH Cloud, after starting life in a Hyper-V virtual machine on my Windows PC. It’s a place to build useful tools and learn how to run them, from the first deployment to everyday updates.
 
@@ -495,7 +495,7 @@ Argo CD provisions Grafana and its dashboards. Browser access is protected by Cl
 
 Delivery pipeline
 
-## Git is the control surface.
+## GitOps deployments with Argo CD.
 
 Terraform bootstraps the platform. Argo CD keeps the apps in sync with their configuration in Git, so updates follow a repeatable path.
 
@@ -513,7 +513,7 @@ Toolkit
 
 `OVH Cloud` · `Ubuntu Server` · `K3s` · `Kubernetes` · `Traefik` · `Terraform` · `Argo CD` · `Cloudflare Tunnel` · `Prometheus` · `Grafana`
 
-I’m Ryan Chen (Yu You Chen), also known as Ryan, Yu You, UU, UU Chen, and uuchen. This homelab lives at landing.uuchen.dev; my personal website is [uuchen.dev ↗](https://uuchen.dev).
+Built by Yu You Chen (Ryan Chen). See my portfolio at [uuchen.dev ↗](https://uuchen.dev).
 
 All the repositories behind this homelab, from infrastructure to apps, live in the **ryanyychen-home** GitHub organization.
 
@@ -521,7 +521,7 @@ All the repositories behind this homelab, from infrastructure to apps, live in t
 
 ---
 
-Built and hosted by Ryan Chen. A little lab, open to the web.
+Built and hosted by Yu You Chen (Ryan Chen). A little lab, open to the web.
 
 [uuchen.dev ↗](https://uuchen.dev) · [ryanyychen-home ↗](https://github.com/ryanyychen-home)
 

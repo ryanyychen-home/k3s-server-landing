@@ -312,8 +312,25 @@ footer a { color: var(--ink); }
   .mobile-component .text-link { min-height: 44px; font-size: 0.78rem; }
 }
 
-/* Laptop workbench: keep the graph and its explanation visible together. */
-.architecture-explorer { scroll-margin-top: 16px; }
+/* Fit the whole diagram and a reserved description area into the viewport. */
+@media (min-width: 861px) {
+  .architecture-explorer.is-enhanced .tree-scroll { overflow: clip; min-width: 0; }
+  .architecture-explorer.is-enhanced .tree-graph { transform-origin: top left; }
+  .architecture-explorer.is-enhanced .component-notes { min-height: 156px; }
+}
+
+@media (min-width: 1180px) {
+  .architecture-explorer.is-enhanced { display: grid; grid-template-columns: minmax(0, 1fr) 280px; }
+  .architecture-explorer.is-enhanced .tree-filters { grid-column: 1 / -1; }
+  .architecture-explorer.is-enhanced .tree-scroll { grid-column: 1; grid-row: 2; }
+  .architecture-explorer.is-enhanced .component-notes { grid-column: 2; grid-row: 2; border-top: 0; border-left: 1px solid var(--line); }
+  .architecture-explorer.is-enhanced .detail-heading { flex-wrap: wrap; gap: 8px; }
+  .architecture-explorer.is-enhanced .detail-links { flex-direction: column; align-items: flex-start; }
+  .architecture-explorer.is-enhanced .detail-close { margin-left: auto; }
+}
+
+/* Compact controls leave more room for the model. */
+.architecture-explorer { scroll-margin-block: 16px; }
 .architecture-explorer.is-compact .tree-filters { margin-top: 14px; padding: 0 20px 10px; }
 .architecture-explorer.is-compact .tree-filters legend { margin-bottom: 4px; font-size: 0.9rem; }
 .architecture-explorer.is-compact .category-options { margin-top: 9px; }
